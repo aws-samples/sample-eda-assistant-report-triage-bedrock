@@ -11,7 +11,7 @@ streamlit==1.40.2
 # --- RAG orchestration ---
 langchain==0.3.14
 langchain-aws==0.2.10
-langchain-community==0.3.14
+langchain-community==0.3.27
 
 # --- Helpers ---
 python-dotenv==1.0.1     # load AWS/config settings from a .env file
