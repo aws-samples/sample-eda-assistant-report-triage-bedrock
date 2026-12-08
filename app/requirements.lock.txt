@@ -54,7 +54,7 @@ pydantic_core==2.50.1
 pydeck==0.9.3
 Pygments==2.21.0
 python-dateutil==2.9.0.post0
-python-dotenv==1.0.1
+python-dotenv==1.2.2
 pytz==2026.5
 PyYAML==6.0.3
 referencing==0.37.0
