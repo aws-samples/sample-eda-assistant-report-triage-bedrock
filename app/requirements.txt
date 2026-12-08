@@ -14,5 +14,5 @@ langchain-aws==0.2.10
 langchain-community==0.3.14
 
 # --- Helpers ---
-python-dotenv==1.0.1     # load AWS/config settings from a .env file
+python-dotenv==1.2.2     # load AWS/config settings from a .env file
 pandas==2.2.3            # render DRC/timing classification tables in Streamlit
