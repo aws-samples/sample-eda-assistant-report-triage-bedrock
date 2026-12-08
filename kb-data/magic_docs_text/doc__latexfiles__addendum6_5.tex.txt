@@ -1,0 +1,174 @@
+Source: https://github.com/RTimothyEdwards/magic/blob/master/doc/latexfiles/addendum6_5.tex
+Tool: Magic VLSI Layout Tool (BSD-style license, (c) Regents of the University of California)
+
+LaTeX2e[1994/12/01]
+article
+epsfig,times
+
+8.5in
+-2.0in
+11.0in
+-2.0in
+0in
+0pt
+-0.5in
+0.2in
+0.3in
+0pt
+
+0.5in
+\=\=\=hinch\=
+
+\>\>\>
+ Addendum: Version 6.5 differences
+
+@magic
+	\@oddhead
+	\@evenhead
+	\@evenfoot----
+	\@oddfoot\@evenfoot
+@mplain
+	\@oddhead
+	\@evenhead
+	\@evenfoot----
+	\@oddfoot\@evenfoot
+
+magic
+mplain
+
+     \\
+  0.5in
+   Stefanos Sidiropoulos \\
+  0.5in
+   Center for Integrated Systems \\
+   Stanford University \\
+   Stanford, CA  94305 \\
+  0.25in
+  This tutorial corresponds to Magic version 7. \\
+
+0.5in
+
+ Affected Documents:
+
+   \> Magic Tutorial \#6: Design-Rule Checking \\
+   \> Magic Tutorial \#9: Format Conversion for CIF and Calma \\
+   \> Magic Tutorial \#W-1: Design-Rule Extensions \\
+   \> Magic Maintainer's Manual \#2: The Technology File \\
+   \> Magic man pages: ext2sim(1), ext2spice(1), extflat(3), ext(5).
+
+0.25in
+Introduction
+
+Magic 6.5 has some significant modifications that make some of the
+original version 6 documents obsolete.  The purpose of this addendum
+is to highlight these differences so that users can take advantage
+of the new features.
+
+Extractor Extensions
+
+The 6.5 extractor uses double precision floating point numbers
+to represent capacitances. Therefore all the capacitances
+in (aF/sq-lambda) associated with
+the  areacap, perimc, sidewall, sideoverlap keywords
+in the extract section of the technology file can be  floating point
+numbers.
+
+Additionally the extension of the capacitance to floating point numbers
+affects the manual pages of ext2sim(1), ext2spice(1), extflat(3), ext(5)
+which can be found in your local system under CAD\_HOME/man
+
+The 6.5 extractor shields the perimeter capacitance from layer to layer.
+To facilitate this two new commands  planeorder, noplaneordering
+have been introduced and the  sideoverlap command has been modified.
+The syntax for the new commands is:
+
+      planeorder   plane num
+
+Where  plane is one of the defined planes and  num is a positive
+integer indicating the ordering of this plane from lower to higher. So for
+example the metal1 plane has order 3 while metal2 has order 4.
+
+In case you dont want to specify the order of the planes the extractor
+will complain and assume a default one. If you want to suppress the
+warning you just have to issue the keyword:
+
+      noplaneordering
+
+The  sideoverlap keyword syntax has been altered to:
+
+     sideoverlap  intypes outtypes ovtypes cap shieldtypes
+
+where  intypes,  outtypes, and  ovtypes are type-lists
+and  cap is capacitance in attofarads per lambda.
+This is the capacitance associated with an edge with a type
+in  intypes on its inside and a type in  outtypes on
+its outside, that overlaps a tile whose type is in  ovtypes.
+If the  shieldtypes is present however this shields the capacitance.
+So for example to shield metal-2 to poly capacitance use:
+
+     sideoverlap M2Cap \~M2Cap PolyCap 19.41 M1Cap
+
+DRC Extensions
+
+This version includes code fragments implemented in DEC-WRL by Don Stark
+which enable to implement more complicated DRC rules. For a description
+of these enhancements look in the magic tutorial \#W1 which can be
+found in the file doc/tutwrl1.ps under the magic source tree.
+
+CIF extensions
+
+Two new commands have been integrated in the cif output section courtesy
+of Steven Tell and Fred Heaton at UNC.
+
+The first new command is a command that
+enables the generation of DRC correct layers at the top level (such as
+the nwell in the SCMOS tech files). The syntax is:
+
+      min-width  width
+
+The width argument is in centimicrons. This command should be specified
+within a layer sub-section of the cifoutput section of the technology
+file.
+
+The second command is an extension to the squares cif output command.
+Its syntax is:
+
+      squares-grid  border size separation grid
+
+The added argument is  grid.  It is
+in units of centi-microns.  In some technologies, all features
+must fall on a specified grid.  In our case, this was a .05
+micron grid.  In the original implementation of magic, if lambda
+was not set to some integral multiple of the grid one could
+generate contacts that did not fall on grid boundaries.  By
+specifying the grid spacing, the new enhancement to the contact
+generation code will allow contacts to be generated on grid.
+This does introduce some problems.  In particular, some odd
+size contacts will not be able to generate a CIF contact structure
+that is centered on its corresponding magic contact.  This is
+not a problem in most cases, except where an odd size contact
+is shared between two cells.  In this case, the CIF contact
+strucuture might be shifted to the left during CIF generation
+to get it on grid and the other cell might be shifted to the
+right.  The superposition of these two structures may create
+an illegal contact size or spacing. Use with extreme care or combine
+it with cifwidth and cifspacing rules to verify correct operation.
+
+New commands
+
+Three new commands have been introduced (based on the WRL code fragments
+by Bob Mayo):
+
+     goto  nodename
+
+Places the box/cross over the node named  nodename.
+
+     findlabel  labelname
+
+Places the box/cross over the label  nodename.
+
+     flatten  destname
+
+Flattens the cell in the current layout window and places it in the cell
+named  cellname. The labels are changed to retain their hierarchical
+prefixes.

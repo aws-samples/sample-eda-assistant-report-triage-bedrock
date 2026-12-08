@@ -1,0 +1,23 @@
+# OpenROAD-flow-scripts sample run: jpeg on SKY130 HD (tested 2026-12-02)
+# Tools: ORFS 8ae3ae362 (2024-12-13), OpenROAD v2.0-17598-ga008522d8, Yosys 0.48, KLayout 0.29.12
+# Command: make DESIGN_CONFIG=./designs/sky130hd/jpeg/config.mk EQUIVALENCE_CHECK=0
+# Full flow run time: 33 min (1,964 s) on a 12-core Windows laptop under WSL2 (one design at a time).
+# Clock period 8.0 ns. Final setup WS 0.30 ns, TNS 0.00 ns, area 535,562 um^2, 57,913 cells, power 653 mW, route DRC 0.
+# Passes ORFS rules-base.json for this design (setup WS >= -0.09 ns, area <= 615,298 um^2, 0 route DRC errors).
+# Source file: flow/designs/sky130hd/jpeg/constraint.sdc
+
+current_design jpeg_encoder
+
+set clk_name  clk 
+set clk_port_name clk
+set clk_period 8.0 
+set clk_io_pct 0.2
+
+set clk_port [get_ports $clk_port_name]
+
+create_clock -name $clk_name -period $clk_period $clk_port
+
+set non_clock_inputs [lsearch -inline -all -not -exact [all_inputs] $clk_port]
+
+set_input_delay  [expr $clk_period * $clk_io_pct] -clock $clk_name $non_clock_inputs 
+set_output_delay [expr $clk_period * $clk_io_pct] -clock $clk_name [all_outputs]

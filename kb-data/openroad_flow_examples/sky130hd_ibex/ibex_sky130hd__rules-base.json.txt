@@ -1,0 +1,78 @@
+# OpenROAD-flow-scripts sample run: ibex on SKY130 HD (tested 2026-12-02)
+# Tools: ORFS 8ae3ae362 (2024-12-13), OpenROAD v2.0-17598-ga008522d8, Yosys 0.48, KLayout 0.29.12
+# Command: make DESIGN_CONFIG=./designs/sky130hd/ibex/config.mk EQUIVALENCE_CHECK=0
+# Full flow run time: 56 min (3,352 s) on a 12-core Windows laptop under WSL2 (one design at a time).
+# Clock period 10.0 ns. Final setup WS -1.46 ns, TNS -201.98 ns, area 184,394 um^2, 20,278 cells, power 145 mW, route DRC 0.
+# Passes ORFS rules-base.json for this design (setup WS >= -1.96 ns, area <= 205,228 um^2, 0 route DRC errors).
+# Source file: flow/designs/sky130hd/ibex/rules-base.json
+
+{
+    "synth__design__instance__area__stdcell": {
+        "value": 153658.0,
+        "compare": "<="
+    },
+    "constraints__clocks__count": {
+        "value": 1,
+        "compare": "=="
+    },
+    "placeopt__design__instance__area": {
+        "value": 180835,
+        "compare": "<="
+    },
+    "placeopt__design__instance__count__stdcell": {
+        "value": 21306,
+        "compare": "<="
+    },
+    "detailedplace__design__violations": {
+        "value": 0,
+        "compare": "=="
+    },
+    "cts__design__instance__count__setup_buffer": {
+        "value": 1853,
+        "compare": "<="
+    },
+    "cts__design__instance__count__hold_buffer": {
+        "value": 1853,
+        "compare": "<="
+    },
+    "globalroute__antenna_diodes_count": {
+        "value": 31,
+        "compare": "<="
+    },
+    "detailedroute__route__wirelength": {
+        "value": 814720,
+        "compare": "<="
+    },
+    "detailedroute__route__drc_errors": {
+        "value": 0,
+        "compare": "<="
+    },
+    "detailedroute__antenna__violating__nets": {
+        "value": 0,
+        "compare": "<="
+    },
+    "detailedroute__antenna_diodes_count": {
+        "value": 49,
+        "compare": "<="
+    },
+    "finish__timing__setup__ws": {
+        "value": -1.96,
+        "compare": ">="
+    },
+    "finish__design__instance__area": {
+        "value": 205228,
+        "compare": "<="
+    },
+    "finish__timing__drv__setup_violation_count": {
+        "value": 948,
+        "compare": "<="
+    },
+    "finish__timing__drv__hold_violation_count": {
+        "value": 100,
+        "compare": "<="
+    },
+    "finish__timing__wns_percent_delay": {
+        "value": -19.77,
+        "compare": ">="
+    }
+}

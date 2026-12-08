@@ -1,0 +1,6 @@
+Source: https://github.com/KLayout/klayout/blob/master/src/doc/doc/manual/editor_basics.xml
+Tool: KLayout (license: GPL-3.0)
+
+Basic Principles Of Editor Mode
+
+  This section covers the basic working principles of editor mode.

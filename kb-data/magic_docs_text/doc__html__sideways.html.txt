@@ -1,0 +1,34 @@
+Source: https://github.com/RTimothyEdwards/magic/blob/master/doc/html/sideways.html
+Tool: Magic VLSI Layout Tool (BSD-style license, (c) Regents of the University of California)
+
+Magic-8.3 Command Reference
+
+sideways
+
+Flip selection and box sideways
+
+Shortcuts:
+
+      Key macro f implements the command sideways.
+
+Usage:
+
+      sideways
+
+Summary:
+
+      The sideways command flips the selection from left to right.
+      Flipping is done such that the lower left-hand corner of the
+      selection remains in the same place through the flip.
+
+Implementation Notes:
+
+      sideways is implemented as a built-in command in magic.
+
+See Also:
+
+      upsidedown
+
+     Return to command index
+
+Last updated: March 7, 2020 at 1:06pm

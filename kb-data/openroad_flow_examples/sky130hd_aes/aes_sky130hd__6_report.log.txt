@@ -1,0 +1,74 @@
+# OpenROAD-flow-scripts sample run: aes on SKY130 HD (tested 2026-12-02)
+# Tools: ORFS 8ae3ae362 (2024-12-13), OpenROAD v2.0-17598-ga008522d8, Yosys 0.48, KLayout 0.29.12
+# Command: make DESIGN_CONFIG=./designs/sky130hd/aes/config.mk EQUIVALENCE_CHECK=0
+# Full flow run time: 30 min (1,813 s) on a 12-core Windows laptop under WSL2 (one design at a time).
+# Clock period 4.5 ns. Final setup WS -0.20 ns, TNS -0.90 ns, area 118,057 um^2, 18,080 cells, power 391 mW, route DRC 0.
+# Passes ORFS rules-base.json for this design (setup WS >= -0.31 ns, area <= 135,766 um^2, 0 route DRC errors).
+# Source file: flow/logs/sky130hd/aes/base/6_report.log
+
+OpenROAD v2.0-17598-ga008522d8 
+Features included (+) or not (-): +Charts +GPU +GUI +Python : None
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 12 thread(s).
+Deleted 0 routing obstructions
+[INFO RCX-0431] Defined process_corner X with ext_model_index 0
+[INFO RCX-0029] Defined extraction corner X
+[INFO RCX-0435] Reading extraction model file /home/<user>/OpenROAD-flow-scripts/flow/platforms/sky130hd/rcx_patterns.rules ...
+[INFO RCX-0436] RC segment generation aes_cipher_top (max_merge_res 50.0) ...
+[INFO RCX-0040] Final 60930 rc segments
+[INFO RCX-0439] Coupling Cap extraction aes_cipher_top ...
+[INFO RCX-0440] Coupling threshhold is 0.1000 fF, coupling capacitance less than 0.1000 fF will be grounded.
+[INFO RCX-0442] 54% of 137673 wires extracted
+[INFO RCX-0442] 100% of 137673 wires extracted
+[INFO RCX-0045] Extract 12676 nets, 73370 rsegs, 73370 caps, 166458 ccs
+[INFO RCX-0443] 12676 nets finished
+[INFO PSM-0040] All shapes on net VDD are connected.
+[INFO PSM-0073] Using bump pattern with x-pitch 140.0000um, y-pitch 140.0000um, and size 70.0000um with an reduction factor of 3x.
+########## IR report #################
+Net              : VDD
+Corner           : default
+Supply voltage   : 1.80e+00 V
+Worstcase voltage: 1.79e+00 V
+Average voltage  : 1.80e+00 V
+Average IR drop  : 2.56e-03 V
+Worstcase IR drop: 8.37e-03 V
+Percentage drop  : 0.46 %
+######################################
+[INFO PSM-0040] All shapes on net VSS are connected.
+[INFO PSM-0073] Using bump pattern with x-pitch 140.0000um, y-pitch 140.0000um, and size 70.0000um with an reduction factor of 3x.
+########## IR report #################
+Net              : VSS
+Corner           : default
+Supply voltage   : 0.00e+00 V
+Worstcase voltage: 7.22e-03 V
+Average voltage  : 2.53e-03 V
+Average IR drop  : 2.53e-03 V
+Worstcase IR drop: 7.22e-03 V
+Percentage drop  : 0.40 %
+######################################
+Cell type report:                       Count       Area
+  Antenna cell                            167     417.90
+  Clock buffer                             91    1965.64
+  Timing Repair Buffer                    647    6358.60
+  Inverter                                110    2044.46
+  Clock inverter                           46     576.80
+  Timing Repair inverter                    1      11.26
+  Sequential cell                         562   13688.13
+  Multi-Input combinational cell        10746   85849.84
+  Total                                 12370  110912.62
+Report metrics stage 6, finish...
+
+==========================================================================
+finish report_design_area
+--------------------------------------------------------------------------
+Design area 118057 u^2 27% utilization.
+[WARNING GUI-0010] File path does not end with a valid extension, new path is: ./reports/sky130hd/aes/base/final_all.webp.png
+[WARNING GUI-0010] File path does not end with a valid extension, new path is: ./reports/sky130hd/aes/base/final_routing.webp.png
+[WARNING GUI-0010] File path does not end with a valid extension, new path is: ./reports/sky130hd/aes/base/final_placement.webp.png
+[WARNING GUI-0010] File path does not end with a valid extension, new path is: ./reports/sky130hd/aes/base/final_ir_drop.webp.png
+[WARNING GUI-0010] File path does not end with a valid extension, new path is: ./reports/sky130hd/aes/base/final_clocks.webp.png
+[WARNING GUI-0010] File path does not end with a valid extension, new path is: ./reports/sky130hd/aes/base/cts_clk.webp.png
+[WARNING GUI-0010] File path does not end with a valid extension, new path is: ./reports/sky130hd/aes/base/cts_clk_layout.webp.png
+[WARNING GUI-0010] File path does not end with a valid extension, new path is: ./reports/sky130hd/aes/base/final_resizer.webp.png
+Elapsed time: 0:20.19[h:]min:sec. CPU time: user 19.38 sys 0.72 (99%). Peak memory: 638080KB.

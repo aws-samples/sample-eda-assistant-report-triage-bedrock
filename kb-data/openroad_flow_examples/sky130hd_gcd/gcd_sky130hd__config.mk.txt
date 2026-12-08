@@ -1,0 +1,20 @@
+# OpenROAD-flow-scripts sample run: gcd on SKY130 HD (tested 2026-12-02)
+# Tools: ORFS 8ae3ae362 (2024-12-13), OpenROAD v2.0-17598-ga008522d8, Yosys 0.48 , KLayout 0.29.12
+# Command: make DESIGN_CONFIG=./designs/sky130hd/gcd/config.mk EQUIVALENCE_CHECK=0
+# Clock period 2.5 ns. Results pass ORFS rules-base.json for this design
+# (setup WS >= -0.96 ns, area <= 5256 um^2, 0 route DRC errors).
+# Source file: flow/designs/sky130hd/gcd/config.mk
+
+export DESIGN_NAME = gcd
+export PLATFORM    = sky130hd
+
+export VERILOG_FILES = $(DESIGN_HOME)/src/$(DESIGN_NICKNAME)/gcd.v
+export SDC_FILE      = $(DESIGN_HOME)/$(PLATFORM)/$(DESIGN_NICKNAME)/constraint.sdc
+
+# Adders degrade GCD
+export ADDER_MAP_FILE :=
+
+export CORE_UTILIZATION = 40
+export TNS_END_PERCENT = 100
+export EQUIVALENCE_CHECK   ?=   1
+export REMOVE_CELLS_FOR_EQY = sky130_fd_sc_hd__tapvpwrvgnd*

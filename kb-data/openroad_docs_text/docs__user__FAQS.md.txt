@@ -1,0 +1,17 @@
+Source: https://github.com/The-OpenROAD-Project/OpenROAD/blob/master/docs/user/FAQS.md
+Tool: OpenROAD (license: BSD-3-Clause)
+
+# FAQs
+
+If you cannot find your question/answer here, please file a GitHub issue to
+the appropriate repository or start a discussion.
+
+-   Issues and bugs:
+    -   OpenROAD: <https://github.com/The-OpenROAD-Project/OpenROAD/issues>
+-   Discussions:
+    -   OpenROAD: <https://github.com/The-OpenROAD-Project/OpenROAD/discussions>
+
+## How can I contribute?
+
+Thank you for your willingness to contribute. Please see the
+[Getting Involved](../contrib/GettingInvolved.md) guide.

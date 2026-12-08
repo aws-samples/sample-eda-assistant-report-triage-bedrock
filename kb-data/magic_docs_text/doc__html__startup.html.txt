@@ -1,0 +1,38 @@
+Source: https://github.com/RTimothyEdwards/magic/blob/master/doc/html/startup.html
+Tool: Magic VLSI Layout Tool (BSD-style license, (c) Regents of the University of California)
+
+Magic-8.3 Command Reference
+
+startup
+
+Start magic from inside the Tcl interpreter.
+
+Usage:
+
+      startup
+
+Summary:
+
+      The startup command is not a user command.  It is called
+      by Tcl packages that wish to use magic from the interpreter.
+      The procedure for starting magic is as follows:
+
+ Load the tclmagic.so object file.
+
+ Call initialize with arguments passed to magic
+                on the command line.
+
+ Call startup
+
+Implementation Notes:
+
+      startup is implemented as a built-in command in magic,
+      but only defined by the Tcl version.
+
+See Also:
+
+      initialize
+
+     Return to command index
+
+Last updated: March 7, 2020 at 1:06pm

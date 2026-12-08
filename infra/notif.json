@@ -1,0 +1,11 @@
+{"LambdaFunctionConfigurations":[{
+ "Id":"chipassist-raw-reports",
+ "LambdaFunctionArn":"arn:aws:lambda:<REGION>:<ACCOUNT_ID>:function:chipassist-report-parser",
+ "Events":["s3:ObjectCreated:*"],
+ "Filter":{"Key":{"FilterRules":[{"Name":"prefix","Value":"raw-reports/"}]}}},
+ {
+ "Id":"chipassist-batch-output",
+ "LambdaFunctionArn":"arn:aws:lambda:<REGION>:<ACCOUNT_ID>:function:chipassist-report-parser",
+ "Events":["s3:ObjectCreated:*"],
+ "Filter":{"Key":{"FilterRules":[{"Name":"prefix","Value":"batch-jobs/output/"},
+                                 {"Name":"suffix","Value":".jsonl.out"}]}}}]}

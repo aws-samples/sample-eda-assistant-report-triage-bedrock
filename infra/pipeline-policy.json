@@ -1,0 +1,6 @@
+{"Version":"2012-10-17","Statement":[
+ {"Effect":"Allow","Action":["bedrock:InvokeModel","bedrock:InvokeModelWithResponseStream"],
+  "Resource":["arn:aws:bedrock:*::foundation-model/anthropic.claude-sonnet-4-6*",
+              "arn:aws:bedrock:*:<ACCOUNT_ID>:inference-profile/us.anthropic.claude-sonnet-4-6*"]},
+ {"Effect":"Allow","Action":["dynamodb:PutItem","dynamodb:BatchWriteItem","dynamodb:DescribeTable"],
+  "Resource":"arn:aws:dynamodb:<REGION>:<ACCOUNT_ID>:table/chipassist-classifications"}]}

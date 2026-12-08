@@ -1,0 +1,8 @@
+Source: https://github.com/KLayout/klayout/blob/master/src/doc/doc/manual/view_state.xml
+Tool: KLayout (license: GPL-3.0)
+
+Returning To A Previous View
+
+  Choose "Last State" from the "Display" menu to return to the last
+  window shown. Choose "Next state" to switch to a more recent state
+  again.

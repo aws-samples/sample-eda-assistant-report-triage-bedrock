@@ -1,0 +1,6 @@
+rule=m2.2 'Spacing of metal2 to metal2 < 0.140um' layer=M2 at (120.5, 340.2) count=2
+rule=m4.1 'Min width of met4 < 0.300um' layer=M4 at (88.0, 912.4) net=VSS count=1
+rule=via2.4 'Via2 must be enclosed by met2 by >= 0.040um' at (640.1, 220.9) count=7
+rule=ar_q.met2.1 'met2 perimeter area / gate area 455 > 400 max (no diode)' gate=U902/B net=n_4471
+rule=m3.pd.1 'met3 pattern density 0.66 < 0.7 min (RR) in 700um window' at (0,0)-(700,700)
+rule=poly.2 'Spacing of poly to poly < 0.210um' at (33.2, 71.8) count=1

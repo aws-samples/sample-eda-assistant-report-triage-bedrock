@@ -1,0 +1,8 @@
+Source: https://github.com/RTimothyEdwards/netgen/blob/master/python/lvs_help.txt
+Tool: Netgen LVS (license: GPL-1.0)
+
+1.
+Selecting a project
+-------
+Start by selecting a project.  This step is only necessary if the application is started from the command line.  If started from the project manager, then it can only be run if a project was selected.
+.

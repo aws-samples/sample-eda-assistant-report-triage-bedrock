@@ -1,0 +1,30 @@
+Source: https://github.com/RTimothyEdwards/magic/blob/master/doc/html/sleep.html
+Tool: Magic VLSI Layout Tool (BSD-style license, (c) Regents of the University of California)
+
+Magic-8.3 Command Reference
+
+sleep
+
+Sleep for a number of seconds
+
+Usage:
+
+      sleep seconds
+
+         where seconds is the number of seconds to sleep.
+
+Summary:
+
+      The sleep command implements the UNIX system sleep()
+      call to suspend the process for a number of seconds.  This
+      function is only particularly useful for demonstration
+      purposes.  In the Tcl version of magic, it is effectively
+      superceded by the Tcl after command.
+
+Implementation Notes:
+
+      sleep is implemented as a built-in command in magic.
+
+     Return to command index
+
+Last updated: March 7, 2020 at 1:06pm

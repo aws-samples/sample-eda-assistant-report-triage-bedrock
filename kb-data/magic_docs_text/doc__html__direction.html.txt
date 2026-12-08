@@ -1,0 +1,62 @@
+Source: https://github.com/RTimothyEdwards/magic/blob/master/doc/html/direction.html
+Tool: Magic VLSI Layout Tool (BSD-style license, (c) Regents of the University of California)
+
+Magic-8.3 Command Reference
+
+direction
+
+Valid direction options in magic
+
+Summary:
+
+     Directions may be any valid known direction known to magic, including
+     the following standard directions:
+
+ north, up, top
+
+ south, down, bottom
+
+ east, right
+
+ west, left
+
+ center
+
+     Directions may also be one of the combinations:
+
+ northeast
+
+ northwest
+
+ southeast
+
+ southwest
+
+     Directions may also be abbreviated.  The following abbreviations
+     are explicitly defined in magic, and all other abbreviations are
+     accepted as long as the abbreviation can be uniquely identified
+     (such as r for right and l for left).
+
+ n, u
+
+ s, d
+
+ e
+
+ w
+
+ ne, ur, tr
+
+ se, dr, br
+
+ sw, dl, bl
+
+ nw, ul, tl
+
+See Also:
+
+	distance
+
+     Return to command index
+
+Last updated: March 7, 2020 at 1:06pm

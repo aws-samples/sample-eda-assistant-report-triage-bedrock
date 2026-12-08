@@ -1,0 +1,8 @@
+Source: https://github.com/The-OpenROAD-Project/OpenROAD/blob/master/docs/tutorials/index.md
+Tool: OpenROAD (license: BSD-3-Clause)
+
+# Tutorials
+
+## OpenROAD Flow Scripts Tutorial
+
+Flow tutorial can be accessed from OpenROAD Flow Scripts documentation [here](https://openroad-flow-scripts.readthedocs.io/en/latest/tutorials/FlowTutorial.html).

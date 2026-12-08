@@ -1,0 +1,31 @@
+Source: https://github.com/RTimothyEdwards/magic/blob/master/doc/html/unmeasure.html
+Tool: Magic VLSI Layout Tool (BSD-style license, (c) Regents of the University of California)
+
+Magic-8.3 Command Reference
+
+unmeasure
+
+Remove a ruler generated with the measure script.
+
+Usage:
+
+      unmeasure
+
+Summary:
+
+      The unmeasure command is a script that removes a ruler
+      that was created with the corresponding measure command.
+      Any ruler that is found within the cursor box will be removed.
+
+Implementation Notes:
+
+      unmeasure is implemented as a Tcl procedure in the "tools"
+      script.
+
+See Also:
+
+      measure
+
+     Return to command index
+
+Last updated: March 7, 2020 at 1:06pm

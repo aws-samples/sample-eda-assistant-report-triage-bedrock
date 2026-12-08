@@ -1,0 +1,29 @@
+Source: https://github.com/RTimothyEdwards/magic/blob/master/doc/html/delete.html
+Tool: Magic VLSI Layout Tool (BSD-style license, (c) Regents of the University of California)
+
+Magic-8.3 Command Reference
+
+delete
+
+Delete everything in selection
+
+Shortcuts:
+
+      Key macro d implements the command delete.
+
+Usage:
+
+      delete
+
+Summary:
+
+      The delete command deletes whatever cells and paint are in
+      the current selection.
+
+Implementation Notes:
+
+      delete is implemented as a built-in magic command.
+
+     Return to command index
+
+Last updated: March 7, 2020 at 1:06pm

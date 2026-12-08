@@ -1,0 +1,71 @@
+Source: https://github.com/RTimothyEdwards/magic/blob/master/doc/html/stretch.html
+Tool: Magic VLSI Layout Tool (BSD-style license, (c) Regents of the University of California)
+
+Magic-8.3 Command Reference
+
+stretch
+
+Stretch the cursor box and the selection.
+
+Shortcuts:
+
+      Key macro M implements the command move (no arguments).
+
+      Key macro Shift-Keypad-8 implements the
+	command stretch n 1
+
+      Key macro Shift-Keypad-6 implements the
+	command stretch e 1
+
+      (and so forth for all 8 compass rose directions).
+
+Usage:
+
+      stretch [direction [distance]]
+
+         where direction is any valid
+		direction specification in magic, and distance
+		is any valid distance
+		specification.
+
+Summary:
+
+      The stretch command moves the current selection from
+      its current position according to the command arguments,
+      and fills in behind with material such that electrical
+      connections are maintained across the area in between the
+      original and final positions.
+
+      Without arguments, the lower-left hand corner of the
+      selection is moved to the current cursor position (the X11
+      cursor, not the magic "cursor box").  With arguments
+      direction and distance, the selection is moved
+      relative to the original in the indicated direction by the
+      indicated amount.  The default distance is 1 unit (usually
+      lambda; see distance for
+      further explication).
+
+      The stretching algorithm fills in with the material that
+      crosses or touches the cursor box in the opposite direction
+      to the direction being stretched.  If two different materials
+      are on opposite sides of this boundary, the effect depends
+      on the material types.  Contact types will not be stretched
+      unless the contact material is on both sides of the cursor
+      box boundary.  If two different contact types are on opposite
+      sides of the boundary, then the material that electrically
+      connects those two contacts (if any) will be filled in the
+      stretch area.
+
+Implementation Notes:
+
+      stretch is implemented as a built-in magic command.
+
+See Also:
+
+      direction
+
+      distance
+
+     Return to command index
+
+Last updated: March 7, 2020 at 1:06pm

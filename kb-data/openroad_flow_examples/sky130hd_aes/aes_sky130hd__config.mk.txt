@@ -1,0 +1,28 @@
+# OpenROAD-flow-scripts sample run: aes on SKY130 HD (tested 2026-12-02)
+# Tools: ORFS 8ae3ae362 (2024-12-13), OpenROAD v2.0-17598-ga008522d8, Yosys 0.48, KLayout 0.29.12
+# Command: make DESIGN_CONFIG=./designs/sky130hd/aes/config.mk EQUIVALENCE_CHECK=0
+# Full flow run time: 30 min (1,813 s) on a 12-core Windows laptop under WSL2 (one design at a time).
+# Clock period 4.5 ns. Final setup WS -0.20 ns, TNS -0.90 ns, area 118,057 um^2, 18,080 cells, power 391 mW, route DRC 0.
+# Passes ORFS rules-base.json for this design (setup WS >= -0.31 ns, area <= 135,766 um^2, 0 route DRC errors).
+# Source file: flow/designs/sky130hd/aes/config.mk
+
+export DESIGN_NICKNAME = aes
+export DESIGN_NAME = aes_cipher_top
+export PLATFORM    = sky130hd
+
+export VERILOG_FILES = $(sort $(wildcard $(DESIGN_HOME)/src/$(DESIGN_NICKNAME)/*.v))
+export SDC_FILE      = $(DESIGN_HOME)/$(PLATFORM)/$(DESIGN_NICKNAME)/constraint.sdc
+
+export PLACE_PINS_ARGS = -min_distance 4 -min_distance_in_tracks
+
+export CORE_UTILIZATION = 20
+export CORE_ASPECT_RATIO = 1
+export CORE_MARGIN = 2
+
+export PLACE_DENSITY = 0.6
+export TNS_END_PERCENT = 100
+
+export FASTROUTE_TCL = $(DESIGN_HOME)/$(PLATFORM)/$(DESIGN_NICKNAME)/fastroute.tcl
+
+export REMOVE_ABC_BUFFERS = 1
+

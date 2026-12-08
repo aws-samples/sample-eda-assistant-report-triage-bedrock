@@ -1,0 +1,23 @@
+# OpenROAD-flow-scripts sample run: jpeg on SKY130 HD (tested 2026-12-02)
+# Tools: ORFS 8ae3ae362 (2024-12-13), OpenROAD v2.0-17598-ga008522d8, Yosys 0.48, KLayout 0.29.12
+# Command: make DESIGN_CONFIG=./designs/sky130hd/jpeg/config.mk EQUIVALENCE_CHECK=0
+# Full flow run time: 33 min (1,964 s) on a 12-core Windows laptop under WSL2 (one design at a time).
+# Clock period 8.0 ns. Final setup WS 0.30 ns, TNS 0.00 ns, area 535,562 um^2, 57,913 cells, power 653 mW, route DRC 0.
+# Passes ORFS rules-base.json for this design (setup WS >= -0.09 ns, area <= 615,298 um^2, 0 route DRC errors).
+# Source file: flow/designs/sky130hd/jpeg/config.mk
+
+export DESIGN_NICKNAME = jpeg
+export DESIGN_NAME = jpeg_encoder
+export PLATFORM    = sky130hd
+
+export VERILOG_FILES = $(sort $(wildcard $(DESIGN_HOME)/src/$(DESIGN_NICKNAME)/*.v))
+export VERILOG_INCLUDE_DIRS = $(DESIGN_HOME)/src/$(DESIGN_NICKNAME)/include
+export SDC_FILE      = $(DESIGN_HOME)/$(PLATFORM)/$(DESIGN_NICKNAME)/constraint.sdc
+
+export CORE_UTILIZATION = 50
+export PLACE_DENSITY_LB_ADDON = 0.15
+export TNS_END_PERCENT = 100
+
+export FASTROUTE_TCL = $(DESIGN_HOME)/$(PLATFORM)/$(DESIGN_NICKNAME)/fastroute.tcl
+
+export REMOVE_ABC_BUFFERS = 1

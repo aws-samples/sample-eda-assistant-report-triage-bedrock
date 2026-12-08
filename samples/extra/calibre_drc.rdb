@@ -1,0 +1,50 @@
+chip_top 1000
+m2.2
+2 2 2 Oct 27 18:00:00 2026
+Rule File Pathname: /pdk/sky130A/libs.tech/calibre/drc.svrf
+Spacing of metal2 to metal2 < 0.140um
+e 1 2
+120500 340200 120560 340200
+120500 340330 120560 340330
+e 2 1
+130100 341000 130160 341000
+m4.1
+1 1 2 Oct 27 18:00:00 2026
+Rule File Pathname: /pdk/sky130A/libs.tech/calibre/drc.svrf
+Min width of met4 < 0.300um
+p 1 4
+88000 912400
+88250 912400
+88250 913400
+88000 913400
+via2.4
+7 7 2 Oct 27 18:00:00 2026
+Rule File Pathname: /pdk/sky130A/libs.tech/calibre/drc.svrf
+Via2 must be enclosed by met2 by >= 0.040um
+p 1 4
+640100 220900
+640300 220900
+640300 221100
+640100 221100
+ar_q.met2.1
+1 1 2 Oct 27 18:00:00 2026
+Rule File Pathname: /pdk/sky130A/libs.tech/calibre/drc.svrf
+met2 perimeter area / gate area 455 > 400 max (no diode)
+p 1 4
+455000 101000
+455400 101000
+455400 101070
+455000 101070
+m3.pd.1
+1 1 2 Oct 27 18:00:00 2026
+Rule File Pathname: /pdk/sky130A/libs.tech/calibre/drc.svrf
+met3 pattern density 0.66 < 0.7 min (RR) in 700um window
+p 1 4
+0 0
+700000 0
+700000 700000
+0 700000
+m2.1
+0 0 2 Oct 27 18:00:00 2026
+Rule File Pathname: /pdk/sky130A/libs.tech/calibre/drc.svrf
+Width of metal 2 < 0.140um

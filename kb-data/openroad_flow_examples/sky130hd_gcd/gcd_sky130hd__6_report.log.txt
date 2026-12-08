@@ -1,0 +1,72 @@
+# OpenROAD-flow-scripts sample run: gcd on SKY130 HD (tested 2026-12-02)
+# Tools: ORFS 8ae3ae362 (2024-12-13), OpenROAD v2.0-17598-ga008522d8, Yosys 0.48 , KLayout 0.29.12
+# Command: make DESIGN_CONFIG=./designs/sky130hd/gcd/config.mk EQUIVALENCE_CHECK=0
+# Clock period 2.5 ns. Results pass ORFS rules-base.json for this design
+# (setup WS >= -0.96 ns, area <= 5256 um^2, 0 route DRC errors).
+# Source file: flow/logs/sky130hd/gcd/base/6_report.log
+
+OpenROAD v2.0-17598-ga008522d8 
+Features included (+) or not (-): +Charts +GPU +GUI +Python : None
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 12 thread(s).
+Deleted 0 routing obstructions
+[INFO RCX-0431] Defined process_corner X with ext_model_index 0
+[INFO RCX-0029] Defined extraction corner X
+[INFO RCX-0435] Reading extraction model file /home/<user>/OpenROAD-flow-scripts/flow/platforms/sky130hd/rcx_patterns.rules ...
+[INFO RCX-0436] RC segment generation gcd (max_merge_res 50.0) ...
+[INFO RCX-0040] Final 1308 rc segments
+[INFO RCX-0439] Coupling Cap extraction gcd ...
+[INFO RCX-0440] Coupling threshhold is 0.1000 fF, coupling capacitance less than 0.1000 fF will be grounded.
+[INFO RCX-0442] 54% of 2768 wires extracted
+[INFO RCX-0442] 100% of 2768 wires extracted
+[INFO RCX-0045] Extract 441 nets, 1749 rsegs, 1749 caps, 2948 ccs
+[INFO RCX-0443] 441 nets finished
+[INFO PSM-0040] All shapes on net VDD are connected.
+[INFO PSM-0073] Using bump pattern with x-pitch 140.0000um, y-pitch 140.0000um, and size 70.0000um with an reduction factor of 3x.
+########## IR report #################
+Net              : VDD
+Corner           : default
+Supply voltage   : 1.80e+00 V
+Worstcase voltage: 1.80e+00 V
+Average voltage  : 1.80e+00 V
+Average IR drop  : 3.35e-04 V
+Worstcase IR drop: 5.80e-04 V
+Percentage drop  : 0.03 %
+######################################
+[INFO PSM-0040] All shapes on net VSS are connected.
+[INFO PSM-0073] Using bump pattern with x-pitch 140.0000um, y-pitch 140.0000um, and size 70.0000um with an reduction factor of 3x.
+########## IR report #################
+Net              : VSS
+Corner           : default
+Supply voltage   : 0.00e+00 V
+Worstcase voltage: 2.76e-04 V
+Average voltage  : 1.26e-04 V
+Average IR drop  : 1.26e-04 V
+Worstcase IR drop: 2.76e-04 V
+Percentage drop  : 0.02 %
+######################################
+Cell type report:                       Count       Area
+  Buffer                                   12      91.34
+  Clock buffer                              5      68.82
+  Timing Repair Buffer                    114     700.67
+  Inverter                                 17      66.31
+  Clock inverter                            3      15.01
+  Sequential cell                          35    1020.98
+  Multi-Input combinational cell          222    1846.77
+  Total                                   408    3809.90
+Report metrics stage 6, finish...
+
+==========================================================================
+finish report_design_area
+--------------------------------------------------------------------------
+Design area 3906 u^2 62% utilization.
+[WARNING GUI-0010] File path does not end with a valid extension, new path is: ./reports/sky130hd/gcd/base/final_all.webp.png
+[WARNING GUI-0010] File path does not end with a valid extension, new path is: ./reports/sky130hd/gcd/base/final_routing.webp.png
+[WARNING GUI-0010] File path does not end with a valid extension, new path is: ./reports/sky130hd/gcd/base/final_placement.webp.png
+[WARNING GUI-0010] File path does not end with a valid extension, new path is: ./reports/sky130hd/gcd/base/final_ir_drop.webp.png
+[WARNING GUI-0010] File path does not end with a valid extension, new path is: ./reports/sky130hd/gcd/base/final_clocks.webp.png
+[WARNING GUI-0010] File path does not end with a valid extension, new path is: ./reports/sky130hd/gcd/base/cts_core_clock.webp.png
+[WARNING GUI-0010] File path does not end with a valid extension, new path is: ./reports/sky130hd/gcd/base/cts_core_clock_layout.webp.png
+[WARNING GUI-0010] File path does not end with a valid extension, new path is: ./reports/sky130hd/gcd/base/final_resizer.webp.png
+Elapsed time: 0:02.39[h:]min:sec. CPU time: user 1.64 sys 0.30 (80%). Peak memory: 339108KB.

@@ -1,0 +1,6 @@
+Source: https://github.com/KLayout/klayout/blob/master/src/doc/doc/manual/index.xml
+Tool: KLayout (license: GPL-3.0)
+
+KLayout User Manual
+
+  This is KLayout's main user manual. The manual is organised in major topics:

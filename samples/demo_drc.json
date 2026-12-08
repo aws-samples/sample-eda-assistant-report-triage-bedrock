@@ -1,0 +1,68 @@
+[
+  {
+    "id": 1,
+    "category": "spacing",
+    "severity": "major",
+    "root_cause": "Two Metal1 shapes at two locations are routed closer than the 0.065um minimum spacing rule, risking shorts.",
+    "fix": "Re-route or spread the offending wires to satisfy 0.065um minimum spacing; run local ECO route and re-verify DRC.",
+    "confidence": 0.95,
+    "needs_review": false,
+    "batch_latency_s": 7.32,
+    "source": "s3://amzn-s3-demo-bucket/drc-rules/drc_sample.txt"
+  },
+  {
+    "id": 2,
+    "category": "width",
+    "severity": "critical",
+    "root_cause": "Power net VSS has a Metal3 segment narrower than the 0.07um minimum width, creating an electromigration and reliability risk on a ground rail.",
+    "fix": "Widen the VSS Metal3 segment to at least 0.07um (preferably to the power-grid standard width); audit the PG synthesis script for undersized straps.",
+    "confidence": 0.92,
+    "needs_review": true,
+    "batch_latency_s": 7.32,
+    "source": "s3://amzn-s3-demo-bucket/drc-rules/drc_sample.txt"
+  },
+  {
+    "id": 3,
+    "category": "enclosure",
+    "severity": "major",
+    "root_cause": "Metal2 landing pads at 7 Via2 locations do not provide the required minimum enclosure, risking via resistance increase or opens.",
+    "fix": "Replace affected vias with DRC-clean via cells that include correct M2 enclosure; alternatively extend M2 end-of-line overlap around each via.",
+    "confidence": 0.9,
+    "needs_review": false,
+    "batch_latency_s": 7.32,
+    "source": "s3://amzn-s3-demo-bucket/drc-rules/drc_sample.txt"
+  },
+  {
+    "id": 4,
+    "category": "antenna",
+    "severity": "critical",
+    "root_cause": "Metal2 routing on net n_4471 accumulates a charge ratio exceeding 400, exposing gate oxide of U902/B to plasma-induced damage during fabrication.",
+    "fix": "Insert an antenna diode on net n_4471 close to gate U902/B, or introduce a metal layer jump to a higher routing layer to break the continuous Metal2 antenna path.",
+    "confidence": 0.93,
+    "needs_review": true,
+    "batch_latency_s": 7.32,
+    "source": "s3://amzn-s3-demo-bucket/drc-rules/drc_sample.txt"
+  },
+  {
+    "id": 5,
+    "category": "density",
+    "severity": "minor",
+    "root_cause": "Metal5 fill density in the 50x50um window is 17%, marginally below the 20% minimum, which may cause CMP planarity issues.",
+    "fix": "Run automated metal fill insertion on Metal5 in the flagged window region and re-check density compliance.",
+    "confidence": 0.88,
+    "needs_review": false,
+    "batch_latency_s": 7.32,
+    "source": "s3://amzn-s3-demo-bucket/drc-rules/drc_sample.txt"
+  },
+  {
+    "id": 6,
+    "category": "spacing",
+    "severity": "critical",
+    "root_cause": "Poly gate edge is closer than the 0.05um minimum spacing to an adjacent diffusion region, risking unintended transistor formation or gate-to-diffusion leakage.",
+    "fix": "Move the poly or diffusion edge to restore at least 0.05um separation; verify with layout vs. schematic that no parasitic device is introduced.",
+    "confidence": 0.91,
+    "needs_review": true,
+    "batch_latency_s": 7.32,
+    "source": "s3://amzn-s3-demo-bucket/drc-rules/drc_sample.txt"
+  }
+]

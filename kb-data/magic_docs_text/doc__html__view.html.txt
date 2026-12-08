@@ -1,0 +1,49 @@
+Source: https://github.com/RTimothyEdwards/magic/blob/master/doc/html/view.html
+Tool: Magic VLSI Layout Tool (BSD-style license, (c) Regents of the University of California)
+
+Magic-8.3 Command Reference
+
+view
+
+Zoom window out so everything is visible, or zoom window to the specified
+area bounds.
+
+Shortcuts:
+
+      Key macro v implements the command view.
+
+view [get|bbox|llx lly urx ury]
+
+Usage:
+
+      view [get|bbox|llx lly urx ury
+
+         where llx lly urx ury are layout dimensions to become
+         the screen view limits.
+
+Summary:
+
+      The view command is most often used without arguments to
+      center and scale the screen view of the layout window to fit the layout.
+
+      view bbox returns the bounding box dimensions of the layout,
+      in the coordinate system of the layout (according to the units
+      set by the "units" command).
+
+      view get returns the coordinates of the screen limits in
+      the coordinate system of the layout (according to the units set
+      by the "units" command).
+
+      view llx lly urx ury sets the view so that the
+      corners of the screen are at the indicated positions in the
+      coordinate system of the layout.  Where the dimensions do not
+      match exactly to the screen aspect ratio, the view will be
+      centered on the indicated coordinates.
+
+Implementation Notes:
+
+      view is implemented as a built-in command in magic.
+
+     Return to command index
+
+Last updated: March 7, 2020 at 1:06pm

@@ -1,0 +1,7 @@
+Source: https://github.com/KLayout/klayout/blob/master/src/doc/doc/programming/index.xml
+Tool: KLayout (license: GPL-3.0)
+
+Programming scripts
+
+  This category is about programming KLayout using the integrated Ruby or Python scripting language.
+  The following topics are available:

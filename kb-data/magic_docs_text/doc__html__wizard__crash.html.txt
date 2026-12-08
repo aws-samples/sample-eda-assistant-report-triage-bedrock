@@ -1,0 +1,27 @@
+Source: https://github.com/RTimothyEdwards/magic/blob/master/doc/html/wizard/crash.html
+Tool: Magic VLSI Layout Tool (BSD-style license, (c) Regents of the University of California)
+
+Magic-8.3 Command Reference
+
+*crash
+
+Cause a core dump.
+
+Usage:
+
+      *crash
+
+Summary:
+
+      The *crash command calls the niceabort() routine,
+      thereby causing an immediate program crash.  If no limits
+      are set by the shell, the core is dumped.
+
+Implementation Notes:
+
+      *crash is implemented as a built-in window "wizard"
+	command in magic.
+
+     Return to command index
+
+Last updated: October, 2004

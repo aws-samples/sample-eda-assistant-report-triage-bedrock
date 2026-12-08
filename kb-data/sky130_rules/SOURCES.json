@@ -1,0 +1,38 @@
+[
+  {
+    "file": "skywater-pdk__docs__rules__periphery-rules.rst.txt",
+    "source": "https://github.com/google/skywater-pdk/blob/main/docs/rules/periphery-rules.rst",
+    "bytes": 109085,
+    "sha": "4b70e5d2bddd0aa92d2d6067a2c488e91897da5e"
+  },
+  {
+    "file": "skywater-pdk__docs__rules__periphery__p038-m1_dotdash.csv.txt",
+    "source": "https://github.com/google/skywater-pdk/blob/main/docs/rules/periphery/p038-m1_dotdash.csv",
+    "bytes": 2298,
+    "sha": "321c2ffb7bfa65f7875827e364509b5a63363a20"
+  },
+  {
+    "file": "open_pdks__sky130__magic__sky130.tech.txt",
+    "source": "https://github.com/fossi-foundation/open-pdks/blob/main/sky130/magic/sky130.tech",
+    "bytes": 26942,
+    "sha": "76e0be2e0a894e5221474ac2dd19f86ad893e8fb"
+  },
+  {
+    "file": "open_pdks__sky130__magic__sky130-drc.tech.txt",
+    "source": "https://github.com/fossi-foundation/open-pdks/blob/main/sky130/magic/sky130-drc.tech",
+    "bytes": 34474,
+    "sha": "0667a8026681c80e31a7c7ea1ddc3091af08c4dc"
+  },
+  {
+    "file": "open_pdks__sky130__klayout__sky130.lydrc.txt",
+    "source": "https://github.com/fossi-foundation/open-pdks/blob/main/sky130/klayout/sky130.lydrc",
+    "bytes": 63820,
+    "sha": "4fac16016c2df30bfdebbcf773ace53e364227c9"
+  },
+  {
+    "file": "open_pdks__sky130__klayout__LICENSE.txt",
+    "source": "https://github.com/fossi-foundation/open-pdks/blob/main/sky130/klayout/LICENSE",
+    "bytes": 1319,
+    "sha": "a5fca4dc5015369b1ed26cc7eef240f58941ba90"
+  }
+]

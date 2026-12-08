@@ -1,0 +1,7 @@
+Source: https://github.com/KLayout/klayout/blob/master/src/doc/doc/manual/rename_cell.xml
+Tool: KLayout (license: GPL-3.0)
+
+Rename A Cell
+
+  To rename a cell, select the cell in the hierarchy browser and choose "Rename Cell" from the
+  context menu (right mouse button). You are prompted for a new name which must not exist yet.

@@ -1,0 +1,75 @@
+Source: https://github.com/RTimothyEdwards/magic/blob/master/doc/latexfiles/manual.tex
+Tool: Magic VLSI Layout Tool (BSD-style license, (c) Regents of the University of California)
+
+LaTeX2e[1994/12/01]
+book
+epsfig,times
+
+8.5in
+-2.0in
+11.0in
+-2.0in
+0in
+0pt
+-0.5in
+0.2in
+0.3in
+0pt
+
+0.5in
+\=\=\=hinch\=
+
+\>\>\>
+ Tutorial \#X: Title_goes_here
+
+@magic
+	\@oddhead
+	\@evenhead
+	\@evenfoot----
+	\@oddfoot\@evenfoot
+@mplain
+	\@oddhead
+	\@evenhead
+	\@evenfoot----
+	\@oddfoot\@evenfoot
+
+magic
+
+ Overview
+introduction.tex
+
+ Manual Pages---Section 1 (Programs)
+
+ Manual Pages---Section 3 (Libraries)
+
+ Manual Pages---Section 5 (File Formats)
+
+ Manual Pages---Section 8 (System Maintenance)
+
+ Tutorials
+tut1.tex
+tut2.tex
+tut3.tex
+tut4.tex
+tut5.tex
+tut6.tex
+tut7.tex
+tut8.tex
+tut9.tex
+tut10.tex
+tut11.tex
+tutwrl1.tex
+tutscm1.tex
+tutscm2.tex
+tutscm3.tex
+tutscm4.tex
+
+ Maintainer's Manuals
+maint1.tex
+maint2.tex
+maint3.tex
+maint4.tex
+
+ Technology Manuals
+
+ Other Reports In This Series

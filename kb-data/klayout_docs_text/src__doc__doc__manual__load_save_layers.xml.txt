@@ -1,0 +1,8 @@
+Source: https://github.com/KLayout/klayout/blob/master/src/doc/doc/manual/load_save_layers.xml
+Tool: KLayout (license: GPL-3.0)
+
+Loading And Saving The Layer Sets
+
+  The visual layer properties can be saved to a file using the "Save
+  Layer Properties" function from the "File" menu. This list can be
+  loaded again using the "Load Layer Properties" function.

@@ -1,0 +1,7 @@
+Source: https://github.com/KLayout/klayout/blob/master/src/doc/doc/about/index.xml
+Tool: KLayout (license: GPL-3.0)
+
+Various Topics
+
+  This category covers various special topics and provides additional information
+  for certain features in KLayout. The following topics are available:

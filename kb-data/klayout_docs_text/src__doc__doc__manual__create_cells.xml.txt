@@ -1,0 +1,9 @@
+Source: https://github.com/KLayout/klayout/blob/master/src/doc/doc/manual/create_cells.xml
+Tool: KLayout (license: GPL-3.0)
+
+Creating A New Cell
+
+  You can create new cells using the "New Cell" function from the hierarchy panel's context menu (right mouse click on the cell hierarchy panel).
+  You are prompted to enter the new cell's name (a cell with that name must not exists yet) and a window size.
+  The window size is the initial dimension of the view when the new cell is shown. Apart from that it does not
+  have any meaning.

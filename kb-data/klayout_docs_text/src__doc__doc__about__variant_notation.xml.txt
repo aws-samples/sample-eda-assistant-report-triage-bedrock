@@ -1,0 +1,51 @@
+Source: https://github.com/KLayout/klayout/blob/master/src/doc/doc/about/variant_notation.xml
+Tool: KLayout (license: GPL-3.0)
+
+About Variant Notation
+
+  KLayout employs a certain notation to enter variant types. Variant types are data items which
+  are either numerical or text information and are used specifically for property names and values.
+  In that case, the type of information is important, and a simple edit box won't be sufficient to
+  enter the information. For example, "1" could either be a text "1" or the number 1. To solve that
+  issue, KLayout uses the following notation:
+
+NotationDescriptionExample
+
+#...An integer value#17
+
+##...A floating-point value##0.5
+
+      '...' or "..."
+      A text string which can contain any character.
+        You can use the backslash character to escape quotes if you want to use quotes in your text string.
+        To use the backslash character inside the text, use a double backslash (\\).
+      'A text'
+
+        'A \'quoted text\''
+
+        'A single \\ character'
+
+A word (letters, digits and the underscore)Taken as a text stringNAME
+
+  There are further notations for more integer types, complex types and literals.
+  Those are not useful in every case. For example, user properties may not support these types:
+
+NotationDescriptionExample
+
+#l...A "long" integer value (32 or 64 bit, depending on the platform)#l17
+
+#u...An unsigned integer value#u17
+
+#lu...A "long" unsigned integer value#lu17
+
+nil"nothing" literalnil
+
+trueBoolean true literaltrue
+
+falseBoolean false literalfalse
+
+[type:...]An object[box:(0,0,10,20)]
+
+(...)A list(#1,'abc')
+
+{...}A hash{#1=>'abc','one'=>#1}

@@ -1,0 +1,7 @@
+{"Version":"2012-10-17","Statement":[
+ {"Effect":"Allow","Action":"s3:GetObject","Resource":"arn:aws:s3:::amzn-s3-demo-bucket/raw-reports/*"},
+ {"Effect":"Allow","Action":"s3:PutObject","Resource":[
+   "arn:aws:s3:::amzn-s3-demo-bucket/drc-rules/parsed/*",
+   "arn:aws:s3:::amzn-s3-demo-bucket/timing-reports/parsed/*",
+   "arn:aws:s3:::amzn-s3-demo-bucket/raw-reports/parsed-json/*"]},
+ {"Effect":"Allow","Action":["kms:Decrypt","kms:GenerateDataKey"],"Resource":"*"}]}

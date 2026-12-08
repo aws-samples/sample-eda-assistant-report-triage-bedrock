@@ -1,0 +1,5 @@
+type=setup startpoint=u_mac/a_reg[7]/CK endpoint=u_mac/prod_reg[31]/D clock=clk period=1.5ns slack=-0.210ns logic_levels=24
+type=hold startpoint=u_cdc/src_reg/CK endpoint=u_cdc/sync0_reg/D clock=clk_b slack=-0.035ns
+type=max_transition pin=u_dec/U77/A net=sel_bus required=0.150ns actual=0.290ns fanout=48
+type=max_capacitance pin=u_pad/U9/Y net=tx_out limit=0.080pF actual=0.083pF
+type=setup startpoint=u_ctrl/state_reg[2]/CK endpoint=u_ctrl/next_reg[0]/D clock=clk period=1.5ns slack=-0.008ns logic_levels=9

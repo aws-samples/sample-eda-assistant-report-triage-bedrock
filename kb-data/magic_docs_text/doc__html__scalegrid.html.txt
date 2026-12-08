@@ -1,0 +1,51 @@
+Source: https://github.com/RTimothyEdwards/magic/blob/master/doc/html/scalegrid.html
+Tool: Magic VLSI Layout Tool (BSD-style license, (c) Regents of the University of California)
+
+Magic-8.3 Command Reference
+
+scalegrid
+
+Set the ratio of magic internal units to lambda units
+
+Usage:
+
+      scalegrid a b
+
+         where a and b are integers.
+
+Summary:
+
+      The scalegrid command sets the ratio of magic internal
+      units to lambda units by rescaling the internal database and
+      appropriate technology parameters.  The values a and
+      b are interpreted to mean that all positions in the
+      database should be multiplied by the factor b / a.
+      An equivalent meaning is that there should be b internal
+      units per a lambda units in the database.  For example,
+
+	 scalegrid 1 2
+
+      means 2 internal units per lambda, or an internal grid that is
+      twice as finely spaced as the default.  The grid scaling can
+      be queried using the tech lambda command.  Grid scaling
+      is interpreted relative to the current scale, so
+
+	 scalegrid 1 2
+
+	 scalegrid 1 2
+
+      results in 4 internal units per lambda.
+
+Implementation Notes:
+
+      scalegrid is implemented as a built-in command in magic.
+
+See Also:
+
+      snap
+
+      tech
+
+     Return to command index
+
+Last updated: March 7, 2020 at 1:06pm

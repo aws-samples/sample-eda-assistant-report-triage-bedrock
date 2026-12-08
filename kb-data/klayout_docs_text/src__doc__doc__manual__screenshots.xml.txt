@@ -1,0 +1,8 @@
+Source: https://github.com/KLayout/klayout/blob/master/src/doc/doc/manual/screenshots.xml
+Tool: KLayout (license: GPL-3.0)
+
+Creating A Screenshot
+
+  To save the canvas as a PNG file, choose "Screenshot" from the "File"
+  menu or press the "Print" key. A file dialog box will appear in which the file can be specified
+  where the screenshot is saved to.

@@ -1,0 +1,48 @@
+Source: https://github.com/RTimothyEdwards/magic/blob/master/doc/html/dump.html
+Tool: Magic VLSI Layout Tool (BSD-style license, (c) Regents of the University of California)
+
+Magic-8.3 Command Reference
+
+dump
+
+Copy contents of the indicated cell into the current edit cell.
+
+Usage:
+
+      dump cell [orientation]
+		 [child child_refpoint]
+		 [parent parent_refpoint]
+
+         where cell is the name of the cell whose contents are to
+	 be copied, and optional child_refpoint and
+	 parent_refpoint are coordinate pairs of x y values,
+	 or keywords ll, lr, ul, or ur.
+	 The optional orientation may be any valid orientation
+	 (flip or rotation), such as h, v, 90,
+	 180, or 270.
+	 The syntax and use of the orientation and reference points is the
+	 same as for the getcell command.
+
+Summary:
+
+      The dump command copies contents of the indicated cell
+      cell into the current edit cell.  Without arguments,
+      the contents are placed such that the lower left coordinate
+      of cell is at the cursor box lower left corner.  With
+      the child argument, the indicated coordinate position
+      child_refpoint is used instead of the lower-left corner.
+      With the parent argument, the indicated coordinate
+      position parent_refpoint is used instead of the lower-left
+      corner of the cursor box.
+
+Implementation Notes:
+
+      dump is implemented as a built-in command in magic.
+
+See Also:
+
+      getcell
+
+     Return to command index
+
+Last updated: March 7, 2020 at 1:06pm

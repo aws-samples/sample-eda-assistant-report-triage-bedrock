@@ -1,0 +1,27 @@
+Source: https://github.com/RTimothyEdwards/magic/blob/master/doc/html/wizard/files.html
+Tool: Magic VLSI Layout Tool (BSD-style license, (c) Regents of the University of California)
+
+Magic-8.3 Command Reference
+
+*files
+
+Printe out currently open files.
+
+Usage:
+
+      *files
+
+Summary:
+
+      The *files command reports on all files that magic
+      is currently holding open, reporting the file type and
+      file descriptor.
+
+Implementation Notes:
+
+      *files is implemented as a built-in window "wizard"
+	command in magic.
+
+     Return to command index
+
+Last updated: October, 2004

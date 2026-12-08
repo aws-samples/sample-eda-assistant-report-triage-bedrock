@@ -1,0 +1,26 @@
+Source: https://github.com/RTimothyEdwards/magic/blob/master/doc/html/version.html
+Tool: Magic VLSI Layout Tool (BSD-style license, (c) Regents of the University of California)
+
+Magic-8.3 Command Reference
+
+version
+
+Print version and revision info
+
+Usage:
+
+      version
+
+Summary:
+
+      The version command prints the version number and revision
+      number of magic, and
+      the compilation date and time.
+
+Implementation Notes:
+
+      version is implemented as a built-in command in magic.
+
+     Return to command index
+
+Last updated: March 7, 2020 at 1:06pm

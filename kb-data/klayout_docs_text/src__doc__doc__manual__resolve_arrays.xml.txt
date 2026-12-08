@@ -1,0 +1,13 @@
+Source: https://github.com/KLayout/klayout/blob/master/src/doc/doc/manual/resolve_arrays.xml
+Tool: KLayout (license: GPL-3.0)
+
+Resolving Arrays
+
+  Instance arrays are handy to produce large regular arrangements of cells.
+  Sometimes it is necessary to resolve these arrays - for example to remove or
+  modify a single instance from the array. One way to achieve that is to create
+  cell variants (see , but this feature
+  will also create a copy of the instantiated cell.
+
+  The "Resolve Arrays" function available in "Edit/Selection" allows resolving
+  of an array into individual instances which then can be edited individually.

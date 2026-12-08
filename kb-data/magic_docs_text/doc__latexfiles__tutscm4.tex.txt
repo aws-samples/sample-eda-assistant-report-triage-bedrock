@@ -1,0 +1,64 @@
+Source: https://github.com/RTimothyEdwards/magic/blob/master/doc/latexfiles/tutscm4.tex
+Tool: Magic VLSI Layout Tool (BSD-style license, (c) Regents of the University of California)
+
+LaTeX2e[1994/12/01]
+article
+epsfig,times
+
+8.5in
+-2.0in
+11.0in
+-2.0in
+0in
+0pt
+-0.5in
+0.2in
+0.3in
+0pt
+
+0.5in
+\=\=\=hinch\=
+
+\>\>\>
+ Tutorial \#S-4: The design rule file
+
+@magic
+	\@oddhead
+	\@evenhead
+	\@evenfoot----
+	\@oddfoot\@evenfoot
+@mplain
+	\@oddhead
+	\@evenhead
+	\@evenfoot----
+	\@oddfoot\@evenfoot
+
+magic
+mplain
+
+     \\
+  0.5in
+   Rajit Manohar \\
+  0.5in
+   Deparment of Computer Science \\
+   California Institute of Technology \\
+   Pasadena, CA  91125 \\
+  0.25in
+  This tutorial corresponds to Magic version 7. \\
+
+0.5in
+
+ Tutorials to read first:
+
+   \> Magic Tutorial \#S-1: The scheme command-line interpreter
+
+ Commands introduced in this tutorial:
+
+   \> :drc.\*
+
+ Macros introduced in this tutorial:
+
+   \>  (None)
+
+0.25in
+Introduction

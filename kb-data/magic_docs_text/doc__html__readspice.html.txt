@@ -1,0 +1,40 @@
+Source: https://github.com/RTimothyEdwards/magic/blob/master/doc/html/readspice.html
+Tool: Magic VLSI Layout Tool (BSD-style license, (c) Regents of the University of California)
+
+Magic-8.3 Command Reference
+
+readspice
+
+Read a SPICE netlist file and use the information from subcircuit definitions in the file to set port indexes.
+
+Usage:
+
+      readspice filename
+
+         where filename is the path name of a SPICE netlist file containing one or more subcircuit definitions.
+
+Summary:
+
+      The readspice command is used to ensure that port indexes on
+      port labels in a cell match the port order specified in an existing
+      SPICE netlist for that cell.  This is generally used with standard
+      cell libraries to ensure that port order is maintained in cells that
+      are read from GDS or LEF, neither of which declares a port order.
+      It will also create ports from labels in the case where a file read
+      from GDS does not contain layers that are interpreted as ports by
+      the technology file's cifinput section.
+
+Implementation Notes:
+
+      readspice is implemented as a Tcl procedure defined
+      in the GUI wrapper script.  It is only available when the wrapper
+      is used, that is, when magic is invoked with argument -w,
+      although the script can be sourced from the runtime library.
+
+See Also:
+
+      port
+
+     Return to command index
+
+Last updated: May 28, 2020 at 11:46am

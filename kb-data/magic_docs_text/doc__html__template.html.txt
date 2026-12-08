@@ -1,0 +1,36 @@
+Source: https://github.com/RTimothyEdwards/magic/blob/master/doc/html/template.html
+Tool: Magic VLSI Layout Tool (BSD-style license, (c) Regents of the University of California)
+
+Magic-8.3 Command Reference
+
+command_name
+
+Short summary.
+
+Shortcuts:
+
+      Key macro k implements the command command_name option.
+
+Usage:
+
+      command_name option
+
+         where option may be one of the following:
+
+option_1
+
+Summary:
+
+      The command_name command is. . .
+
+Implementation Notes:
+
+      command_name is implemented as a built-in command in magic.
+
+See Also:
+
+      other_command
+
+     Return to command index
+
+Last updated: March 7, 2020 at 1:06pm

@@ -1,0 +1,129 @@
+# OpenROAD-flow-scripts sample run: jpeg on SKY130 HD (tested 2026-12-02)
+# Tools: ORFS 8ae3ae362 (2024-12-13), OpenROAD v2.0-17598-ga008522d8, Yosys 0.48, KLayout 0.29.12
+# Command: make DESIGN_CONFIG=./designs/sky130hd/jpeg/config.mk EQUIVALENCE_CHECK=0
+# Full flow run time: 33 min (1,964 s) on a 12-core Windows laptop under WSL2 (one design at a time).
+# Clock period 8.0 ns. Final setup WS 0.30 ns, TNS 0.00 ns, area 535,562 um^2, 57,913 cells, power 653 mW, route DRC 0.
+# Passes ORFS rules-base.json for this design (setup WS >= -0.09 ns, area <= 615,298 um^2, 0 route DRC errors).
+# Source file: flow/reports/sky130hd/jpeg/base/synth_stat.txt
+
+
+23. Printing statistics.
+
+=== jpeg_encoder ===
+
+   Number of wires:              56676
+   Number of wire bits:          56712
+   Number of public wires:        4370
+   Number of public wire bits:    4406
+   Number of ports:                 11
+   Number of port bits:             47
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              44789
+     sky130_fd_sc_hd__a2111o_1       4
+     sky130_fd_sc_hd__a2111oi_0      3
+     sky130_fd_sc_hd__a2111oi_1      1
+     sky130_fd_sc_hd__a2111oi_2      7
+     sky130_fd_sc_hd__a2111oi_4      1
+     sky130_fd_sc_hd__a211o_1       65
+     sky130_fd_sc_hd__a211oi_1     273
+     sky130_fd_sc_hd__a211oi_2       1
+     sky130_fd_sc_hd__a21boi_0      83
+     sky130_fd_sc_hd__a21boi_1      96
+     sky130_fd_sc_hd__a21o_1       506
+     sky130_fd_sc_hd__a21oi_1     1439
+     sky130_fd_sc_hd__a21oi_2        1
+     sky130_fd_sc_hd__a221o_1        7
+     sky130_fd_sc_hd__a221oi_1       8
+     sky130_fd_sc_hd__a222oi_1       1
+     sky130_fd_sc_hd__a22o_1         3
+     sky130_fd_sc_hd__a22oi_1       16
+     sky130_fd_sc_hd__a2bb2oi_1     45
+     sky130_fd_sc_hd__a2bb2oi_2      1
+     sky130_fd_sc_hd__a311o_1        7
+     sky130_fd_sc_hd__a311oi_1      13
+     sky130_fd_sc_hd__a31o_2        64
+     sky130_fd_sc_hd__a31oi_1      191
+     sky130_fd_sc_hd__a32o_1         1
+     sky130_fd_sc_hd__a32oi_1        4
+     sky130_fd_sc_hd__a41o_1        47
+     sky130_fd_sc_hd__a41oi_1        3
+     sky130_fd_sc_hd__and2_1      1124
+     sky130_fd_sc_hd__and2b_2        2
+     sky130_fd_sc_hd__and3_1       162
+     sky130_fd_sc_hd__and3b_1        1
+     sky130_fd_sc_hd__and4_1        19
+     sky130_fd_sc_hd__buf_1        109
+     sky130_fd_sc_hd__buf_2          5
+     sky130_fd_sc_hd__buf_4          2
+     sky130_fd_sc_hd__buf_6          3
+     sky130_fd_sc_hd__clkbuf_1     871
+     sky130_fd_sc_hd__clkbuf_2      10
+     sky130_fd_sc_hd__clkbuf_8       2
+     sky130_fd_sc_hd__clkinv_1       8
+     sky130_fd_sc_hd__conb_1         1
+     sky130_fd_sc_hd__dfrtp_1       63
+     sky130_fd_sc_hd__dfstp_2        2
+     sky130_fd_sc_hd__dfxtp_1        1
+     sky130_fd_sc_hd__edfxtp_1    4319
+     sky130_fd_sc_hd__fa_1        6427
+     sky130_fd_sc_hd__ha_1        5476
+     sky130_fd_sc_hd__inv_1       9636
+     sky130_fd_sc_hd__inv_2          3
+     sky130_fd_sc_hd__mux2_2       928
+     sky130_fd_sc_hd__mux2i_1       17
+     sky130_fd_sc_hd__mux4_2        10
+     sky130_fd_sc_hd__nand2_1     3753
+     sky130_fd_sc_hd__nand2b_1     108
+     sky130_fd_sc_hd__nand3_1      237
+     sky130_fd_sc_hd__nand3b_1      58
+     sky130_fd_sc_hd__nand4_1       68
+     sky130_fd_sc_hd__nor2_1      1193
+     sky130_fd_sc_hd__nor2_4         1
+     sky130_fd_sc_hd__nor2b_1      216
+     sky130_fd_sc_hd__nor3_1       360
+     sky130_fd_sc_hd__nor3_2         1
+     sky130_fd_sc_hd__nor3b_1       23
+     sky130_fd_sc_hd__nor4_1        72
+     sky130_fd_sc_hd__nor4b_1       14
+     sky130_fd_sc_hd__nor4bb_1       1
+     sky130_fd_sc_hd__o2111ai_1      4
+     sky130_fd_sc_hd__o211a_1        2
+     sky130_fd_sc_hd__o211ai_1     110
+     sky130_fd_sc_hd__o211ai_2       1
+     sky130_fd_sc_hd__o21a_1       307
+     sky130_fd_sc_hd__o21ai_0     1607
+     sky130_fd_sc_hd__o21ai_1      202
+     sky130_fd_sc_hd__o21ba_2       52
+     sky130_fd_sc_hd__o21bai_1     274
+     sky130_fd_sc_hd__o221a_2        1
+     sky130_fd_sc_hd__o221ai_1      11
+     sky130_fd_sc_hd__o22a_1         4
+     sky130_fd_sc_hd__o22ai_1       14
+     sky130_fd_sc_hd__o2bb2ai_1      4
+     sky130_fd_sc_hd__o311a_1        4
+     sky130_fd_sc_hd__o311ai_0      32
+     sky130_fd_sc_hd__o311ai_1       9
+     sky130_fd_sc_hd__o31a_1       165
+     sky130_fd_sc_hd__o31ai_1      227
+     sky130_fd_sc_hd__o31ai_2        2
+     sky130_fd_sc_hd__o31ai_4        1
+     sky130_fd_sc_hd__o32ai_1        3
+     sky130_fd_sc_hd__o41a_1        21
+     sky130_fd_sc_hd__o41ai_1       22
+     sky130_fd_sc_hd__o41ai_2        1
+     sky130_fd_sc_hd__or2_1          7
+     sky130_fd_sc_hd__or2_2        124
+     sky130_fd_sc_hd__or2b_2         1
+     sky130_fd_sc_hd__or3_1        109
+     sky130_fd_sc_hd__or3_4          4
+     sky130_fd_sc_hd__or3b_1         1
+     sky130_fd_sc_hd__or4_1         15
+     sky130_fd_sc_hd__or4b_2         1
+     sky130_fd_sc_hd__xnor2_1     2079
+     sky130_fd_sc_hd__xor2_1      1171
+
+   Chip area for module '\jpeg_encoder': 480565.900800
+     of which used for sequential elements: 131343.468800 (27.33%)
+

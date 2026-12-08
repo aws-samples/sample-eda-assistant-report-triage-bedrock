@@ -1,0 +1,207 @@
+Source: https://github.com/RTimothyEdwards/magic/blob/master/doc/latexfiles/tutwrl1.tex
+Tool: Magic VLSI Layout Tool (BSD-style license, (c) Regents of the University of California)
+
+LaTeX2e[1994/12/01]
+article
+epsfig,times
+
+8.5in
+-2.0in
+11.0in
+-2.0in
+0in
+0pt
+-0.5in
+0.2in
+0.3in
+0pt
+
+0.5in
+\=\=\=hinch\=
+
+\>\>\>
+ Tutorial \#W-1: Design-Rule Extensions
+ps:(") show0.6em
+ps:/bksp 2 string def bksp 0 92 put bksp show0.4em
+
+@magic
+	\@oddhead
+	\@evenhead
+	\@evenfoot----
+	\@oddfoot\@evenfoot
+@mplain
+	\@oddhead
+	\@evenhead
+	\@evenfoot----
+	\@oddfoot\@evenfoot
+
+magic
+mplain
+
+     \\
+  0.5in
+   Don Stark \\
+  0.5in
+   Western Research Laboratory \\
+   Digital Equipment Corporation \\
+   Palo Alto, CA  94301 \\
+  0.25in
+  This tutorial corresponds to Magic version 7. \\
+
+0.5in
+
+ Tutorials to read first:
+
+   \> Magic Tutorial \#6: Design-Rule Checking \\
+   \> Magic Tutorial \#9: Format Conversion for CIF and Calma \\
+   \> Magic Maintainer's Manual \#2: The Technology File
+
+ Commands introduced in this tutorial:
+
+   \>  (None)
+
+ Macros introduced in this tutorial:
+
+   \>  (None)
+
+0.25in
+Introduction
+
+Magic's original design rule checker has proved inadequate to implement all
+the rules found in advanced technologies.  The rules described
+in this section allow more complicated configurations to be analyzed.
+Two new rules check a region's area and its maximum width.  In addition,
+width, spacing, area, and maxwidth checks may now be performed on cif layers.
+
+Area Rules
+
+The  area rule is used to check the minimum area of a region.  Its
+syntax is:
+
+     area   types minarea minedge why
+
+ Types is a list of types that compose the region, all of which must
+be on the same plane.
+ Minarea is the minimum area that a region must have, while  minedge
+is the minimum length of an edge for the region.  This second dimension
+is basically
+an optimization to make the design rule checker run faster; without it,
+the checker has to assume that a region 1 lambda wide and  minarea
+long is legal, and it must examine a much larger area when checking the
+interaction between cells. Specifying  minedge reduces this
+interaction distance. An example rule is:
+
+      area (emitter,em1c)/npoly 6 2 emitter must be at least 2x3
+
+[ht]
+
+      file=../psfigures/tutw1.2.ps, width = 0.65
+      Example of the area rule.
+
+Maxwidth Rules
+
+Sometimes a technology requires that a region not be wider than a
+certain value.  The  maxwidth rule can be used to check this.
+
+     maxwidth  layers mwidth bends why
+
+ Layers, the types that compose the region, must all be in the
+same plane.  The region must be less than  mwidth wide in either the
+horizontal or vertical dimension.  Bends takes one of two values,
+ bend\_illegal and  bend\_ok.  For
+ bend\_illegal rules, the
+checker forms a bounding box around all contiguous tiles of the correct type,
+then checks this box's width.  For example:
+
+      maxwidth (emitter,em1c)/npoly 2 bend\_illegal\  \\
+    \>   emitter width cannot be over 2
+
+ bend\_ok rules are used to check structures where the region
+must be locally less than maxwidth, but may contain bends,
+T's, and X's.
+
+      maxwidth trench 2 bend\_ok trench must be exactly 2 wide
+
+ Warning: the bend\_ok rule is basically a kludge, and may fail for
+regions composed of more than one type, or for intersections more
+complicated than T's or X's.
+Figure~maxwidth shows some examples of both types of rules.
+
+[ht]
+
+      file=../psfigures/tutw1.1.ps, width=
+      maxwidth
+      Examples of the maxwidth rule. The dogleg at the left would
+ 	be ok in a  bend\_ok rule, but fails in a
+ 	 bend\_illegal one, where the region's bounding
+	box is checked.  For  bend\_ok rules, each tile
+	in the region is checked. The left shape fails in two places:
+	the top horizontal part is too thick and the stub at the bottom
+	intersects the region in a shape other than a T or X.
+
+Rules on CIF layers
+
+For technologies with complicated generated layers, it is often difficult
+to check design rules on the abstract types that are drawn in Magic.  To
+ameliorate this problem, the extended checker allows simple checks to be
+performed on cif layers.  The rules that can be checked are width,
+spacing, area, and maxarea.  Since checking rules on the cif layers
+requires that these layers be generated, these checks are considerably
+slower than the normal ones, and should only be used when absolutely
+necessary.
+
+Setting the CIF style
+
+The  cifstyle rule is used to select which  cifoutput
+style is used.
+
+     cifstyle  cif\_style
+
+ Cif\_style must be one of the cif styles included in the cifoutput
+section.  In the current implementation, the cif checker generates all the
+layers in the style regardless of whether they are actually used in
+design-rule checks;  for speed, defining a separate cif style for design
+rule checking it may be worthwhile when only a few layers are checked.
+Any layer in the cif style, defined by either a  layer or a
+ templayer rule, may be checked.
+
+Width Checks
+
+The syntax for  cifwidth is analogous to that of the regular width
+rule:
+
+     cifwidth  layer width why
+
+ Layer is a single cif layer. (To do width checks with more than one cif
+layer,  or all the layers into a new  templayer).  Width
+is the minimum width of the region in centimicrons.
+
+Spacing Checks
+
+The  cifspacing rule is also very similar to the regular rule:
+
+     cifspacing  layer1 layer2 separation adjacency why
+
+ Layer1 and  layer2 are both cif layers.  If
+ adjacency is  touching\_ok, then layer1 must
+equal layer2. For  touching\_illegal rules,  layer1
+and  layer2 may be any two cif layers.  Separation is
+given in centimicrons.
+
+Area Checks
+
+The area rule is:
+
+     cifarea  layer minarea minedge why
+
+  Layer is again a single cif layer.   minedge is expressed in
+centimicrons, and  minarea is given in square centimicrons.
+
+Maxwidth Checks
+
+The maxwidth rule is:
+
+     cifmaxwidth  layer mwidth bends why
+
+Again,  layer is a single cif layer, and  mwidth is given in
+centimicrons.

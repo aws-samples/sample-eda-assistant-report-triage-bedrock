@@ -1,0 +1,35 @@
+Source: https://github.com/RTimothyEdwards/magic/blob/master/doc/html/findbox.html
+Tool: Magic VLSI Layout Tool (BSD-style license, (c) Regents of the University of California)
+
+Magic-8.3 Command Reference
+
+findbox
+
+Center the window on the box and optionally zoom in.
+
+Shortcuts:
+
+      Key macro B implements the command findbox.
+
+      Key macro Control-Z implements the command findbox zoom.
+
+Usage:
+
+      findbox [zoom]
+
+Summary:
+
+      The findbox command centers the window on the cursor box.
+      This is particularly useful in conjunction with other commands
+      such as drc find or feedback find that may move
+      the box to an unknown off-screen location.  With the option
+      zoom, the window view will be centered on the cursor box
+      and additionally scaled so that the cursor box fills the window.
+
+Implementation Notes:
+
+      findbox is implemented as a built-in command in magic.
+
+     Return to command index
+
+Last updated: March 7, 2020 at 1:06pm

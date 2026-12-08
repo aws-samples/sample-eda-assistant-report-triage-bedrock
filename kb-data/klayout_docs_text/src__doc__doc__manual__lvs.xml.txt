@@ -1,0 +1,9 @@
+Source: https://github.com/KLayout/klayout/blob/master/src/doc/doc/manual/lvs.xml
+Tool: KLayout (license: GPL-3.0)
+
+Layout vs. Schematic (LVS)
+
+  LVS is a verification step which checks whether a layout matches the circuit
+  from the schematic. The LVS feature is described in the following topic chapters:
+
+A reference for the functions and objects available for LVS scripts can be found here: .

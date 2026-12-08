@@ -1,0 +1,12 @@
+{"Version":"2012-10-17","Statement":[
+ {"Sid":"RetrieveFromKnowledgeBase","Effect":"Allow","Action":"bedrock:Retrieve",
+  "Resource":"arn:aws:bedrock:<REGION>:<ACCOUNT_ID>:knowledge-base/*"},
+ {"Sid":"InvokeStandardAndFastModels","Effect":"Allow",
+  "Action":["bedrock:InvokeModel","bedrock:InvokeModelWithResponseStream"],
+  "Resource":["arn:aws:bedrock:*::foundation-model/anthropic.claude-sonnet-4-6*",
+              "arn:aws:bedrock:*::foundation-model/anthropic.claude-haiku-4-5*",
+              "arn:aws:bedrock:*:<ACCOUNT_ID>:inference-profile/us.anthropic.claude-sonnet-4-6*",
+              "arn:aws:bedrock:*:<ACCOUNT_ID>:inference-profile/us.anthropic.claude-haiku-4-5*"]},
+ {"Sid":"SharedAnswerCache","Effect":"Allow",
+  "Action":["dynamodb:GetItem","dynamodb:PutItem","dynamodb:UpdateItem"],
+  "Resource":"arn:aws:dynamodb:<REGION>:<ACCOUNT_ID>:table/chipassist-answer-cache"}]}

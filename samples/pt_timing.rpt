@@ -1,0 +1,120 @@
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 3
+Design : chip_top
+Version: (sample)
+****************************************
+
+  Startpoint: u_mac/a_reg_7_
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_mac/prod_reg_31_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clk (rise edge)                    0.000      0.000
+  clock network delay (ideal)              0.000      0.000
+  u_mac/a_reg_7_/CK (DFFR_X1)              0.000      0.000 r
+  u_mac/a_reg_7_/Q (DFFR_X1)               0.120      0.120 f
+  u_mac/U101/ZN (NAND2_X1)                 0.050      0.170 r
+  u_mac/U102/ZN (NOR2_X1)                  0.060      0.230 f
+  u_mac/U103/Z (XOR2_X1)                   0.090      0.320 r
+  u_mac/U104/CO (FA_X1)                    0.110      0.430 r
+  u_mac/U105/CO (FA_X1)                    0.110      0.540 r
+  u_mac/U106/CO (FA_X1)                    0.110      0.650 r
+  u_mac/U107/CO (FA_X1)                    0.110      0.760 r
+  u_mac/U108/CO (FA_X1)                    0.110      0.870 r
+  u_mac/U109/CO (FA_X1)                    0.110      0.980 r
+  u_mac/U110/S (FA_X1)                     0.130      1.110 f
+  u_mac/U111/ZN (AOI22_X1)                 0.080      1.190 r
+  u_mac/U112/ZN (INV_X1)                   0.040      1.230 f
+  u_mac/U113/ZN (OAI21_X1)                 0.070      1.300 r
+  u_mac/U114/Z (MUX2_X1)                   0.100      1.400 r
+  u_mac/prod_reg_31_/D (DFFR_X1)           0.010      1.410 r
+  data arrival time                                   1.410
+
+  clock clk (rise edge)                    1.500      1.500
+  clock network delay (ideal)              0.000      1.500
+  clock uncertainty                       -0.100      1.400
+  u_mac/prod_reg_31_/CK (DFFR_X1)          0.000      1.400 r
+  library setup time                      -0.200      1.200
+  data required time                                  1.200
+  -----------------------------------------------------------
+  data required time                                  1.200
+  data arrival time                                  -1.410
+  -----------------------------------------------------------
+  slack (VIOLATED)                                   -0.210
+
+
+  Startpoint: u_ctrl/state_reg_2_
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_ctrl/next_reg_0_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clk (rise edge)                    0.000      0.000
+  u_ctrl/state_reg_2_/CK (DFFR_X1)         0.000      0.000 r
+  u_ctrl/state_reg_2_/Q (DFFR_X1)          0.120      0.120 f
+  u_ctrl/U20/ZN (NAND3_X1)                 0.400      0.520 r
+  u_ctrl/U21/ZN (AOI21_X1)                 0.480      1.000 f
+  u_ctrl/U22/ZN (INV_X1)                   0.108      1.108 r
+  u_ctrl/next_reg_0_/D (DFFR_X1)           0.000      1.108 r
+  data arrival time                                   1.108
+
+  clock clk (rise edge)                    1.500      1.500
+  clock uncertainty                       -0.100      1.400
+  library setup time                      -0.300      1.100
+  data required time                                  1.100
+  -----------------------------------------------------------
+  slack (VIOLATED)                                   -0.008
+
+
+  Startpoint: u_cdc/src_reg
+              (rising edge-triggered flip-flop clocked by clk_b)
+  Endpoint: u_cdc/sync0_reg
+            (rising edge-triggered flip-flop clocked by clk_b)
+  Path Group: clk_b
+  Path Type: min
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clk_b (rise edge)                  0.000      0.000
+  u_cdc/src_reg/CK (DFFR_X1)               0.000      0.000 r
+  u_cdc/src_reg/Q (DFFR_X1)                0.060      0.060 f
+  u_cdc/sync0_reg/D (DFFR_X1)              0.005      0.065 f
+  data arrival time                                   0.065
+
+  clock clk_b (rise edge)                  0.000      0.000
+  clock network delay (propagated)         0.080      0.080
+  library hold time                        0.020      0.100
+  data required time                                  0.100
+  -----------------------------------------------------------
+  slack (VIOLATED)                                   -0.035
+
+
+  Startpoint: u_top/cfg_reg_0_
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: u_top/cfg_sync_reg_0_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clk (rise edge)                    0.000      0.000
+  u_top/cfg_reg_0_/CK (DFFR_X1)            0.000      0.000 r
+  u_top/cfg_sync_reg_0_/D (DFFR_X1)        0.150      0.150 r
+  data arrival time                                   0.150
+  clock clk (rise edge)                    1.500      1.500
+  data required time                                  1.300
+  -----------------------------------------------------------
+  slack (MET)                                         1.150
+
+1

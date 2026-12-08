@@ -1,0 +1,30 @@
+Source: https://github.com/RTimothyEdwards/magic/blob/master/doc/latexfiles/copyright.tex
+Tool: Magic VLSI Layout Tool (BSD-style license, (c) Regents of the University of California)
+
+LaTeX2e[1994/12/01]
+article
+epsfig,times
+
+8.5in
+-2.0in
+11.0in
+-2.0in
+0in
+0pt
+-0.5in
+0.2in
+0.3in
+0pt
+
+empty
+
+6.0in
+Copyright  1985, 1989, 1990 Regents of the University of California, \\
+Lawrence Livermore National Labs, Stanford University, and Digital \\
+Equipment Corporation.  Permission to use, copy, modify, and distribute \\
+this software and its documentation for any purpose and without fee is \\
+hereby granted, provided that the above copyright notice appears in all \\
+copies.  The copyright holders make no representations about the \\
+suitability of this software for any purpose.  It is provided ``as is'' \\
+without express or implied warranty.  Export of this software outside \\
+of the United States of America may require an export license.

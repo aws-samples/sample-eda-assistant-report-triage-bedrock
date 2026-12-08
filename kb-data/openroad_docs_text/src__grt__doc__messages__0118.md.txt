@@ -1,0 +1,6 @@
+Source: https://github.com/The-OpenROAD-Project/OpenROAD/blob/master/src/grt/doc/messages/0118.md
+Tool: OpenROAD (license: BSD-3-Clause)
+
+# Helpful Information
+
+Do refer to the [GUI guide](https://openroad-flow-scripts.readthedocs.io/en/latest/tutorials/FlowTutorial.html#openroad-gui) and [global routing debugging tips](https://openroad-flow-scripts.readthedocs.io/en/latest/tutorials/FlowTutorial.html#debugging-problems-in-global-routing).

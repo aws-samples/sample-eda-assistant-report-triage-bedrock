@@ -1,0 +1,6 @@
+Source: https://github.com/KLayout/klayout/blob/master/src/doc/doc/manual/advanced.xml
+Tool: KLayout (license: GPL-3.0)
+
+Advanced Topics
+
+  This section describes some more advanced features of KLayout:

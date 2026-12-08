@@ -1,0 +1,67 @@
+Source: https://github.com/RTimothyEdwards/magic/blob/master/doc/html/wizard/extract.html
+Tool: Magic VLSI Layout Tool (BSD-style license, (c) Regents of the University of California)
+
+Magic-8.3 Command Reference
+
+*extract
+
+Debug the circuit extractor
+
+Usage:
+
+      *extract option
+
+         where option may be one of the following:
+
+clrdebug [flags]
+
+clrlength
+
+driver terminalname
+
+interactions [halo [bloat]]
+
+intercount [halo [filename]]
+
+parents
+
+reciever terminalname
+
+setdebug [flags]
+
+showdebug
+
+showparents
+
+showtech [filename | -]
+
+ Display the technology-specific tables maintained for circuit
+		extraction in a human-readable format.  Intended mainly for
+		debugging technology files.  If the argument filename
+		is "-", the output is to the standard output; otherwise,
+		it is to the file whose name is filename.
+
+stats
+
+step [stepsize]
+
+ Set or report interaction step size.
+
+times [filename]
+
+Summary:
+
+      The *extract command gives assorted detailed information
+      about the operation of the circuit extractor.
+
+Implementation Notes:
+
+      *extract is implemented as a built-in "wizard" command in magic.
+
+See Also:
+
+      extract
+
+     Return to command index
+
+Last updated: October, 2004

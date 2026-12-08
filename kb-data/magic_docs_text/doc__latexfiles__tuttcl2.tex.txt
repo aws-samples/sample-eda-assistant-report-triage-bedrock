@@ -1,0 +1,54 @@
+Source: https://github.com/RTimothyEdwards/magic/blob/master/doc/latexfiles/tuttcl2.tex
+Tool: Magic VLSI Layout Tool (BSD-style license, (c) Regents of the University of California)
+
+LaTeX2e[1994/12/01]
+article
+epsfig,times
+
+8.5in
+-2.0in
+11.0in
+-2.0in
+0in
+0pt
+-0.5in
+0.2in
+0.3in
+0pt
+
+0.5in
+\=\=\=hinch\=
+
+\>
+\>\>
+\>\>\>
+ Tcl Tutorial \#2: The Wrapper GUI
+
+@magic
+	\@oddhead
+	\@evenhead
+	\@evenfoot----
+	\@oddfoot\@evenfoot
+@mplain
+	\@oddhead
+	\@evenhead
+	\@evenfoot----
+	\@oddfoot\@evenfoot
+
+magic
+mplain
+
+     \\
+  0.5in
+   R. Timothy Edwards \\
+  0.5in
+   Space Department \\
+   Johns Hopkins University \\
+   Applied Physics Laboratory \\
+   Laurel, MD  20723 \\
+  0.25in
+  This tutorial corresponds to Tcl-based Magic version 7.2 \\
+
+0.5in
+
+The Wrapper GUI

@@ -1,0 +1,8 @@
+Source: https://github.com/KLayout/klayout/blob/master/src/doc/doc/manual/create_layers.xml
+Tool: KLayout (license: GPL-3.0)
+
+Creating A New Layer
+
+  You can create new layers using the "Layer/New Layer" function from the "Edit" menu. You are prompted to enter
+  GDS layer and datatype numbers and optionally an OASIS layer name. On "Ok", the layer will be created and will be inserted
+  into the layer panel.

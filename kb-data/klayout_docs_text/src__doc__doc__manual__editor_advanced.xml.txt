@@ -1,0 +1,6 @@
+Source: https://github.com/KLayout/klayout/blob/master/src/doc/doc/manual/editor_advanced.xml
+Tool: KLayout (license: GPL-3.0)
+
+Advanced Editing Operations
+
+  This section covers the more advanced features of editor mode.

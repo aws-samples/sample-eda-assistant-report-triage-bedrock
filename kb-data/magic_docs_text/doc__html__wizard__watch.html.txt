@@ -1,0 +1,46 @@
+Source: https://github.com/RTimothyEdwards/magic/blob/master/doc/html/wizard/watch.html
+Tool: Magic VLSI Layout Tool (BSD-style license, (c) Regents of the University of California)
+
+Magic-8.3 Command Reference
+
+*watch
+
+Enable (disable) annotated tile plane display
+
+Usage:
+
+      *watch [plane] [demo] [types]
+
+         where plane is a valid plane name in the current
+	 technology.
+
+Summary:
+
+      The *watch command generates an annotated layout display
+      which shows the structure of the tile plane in the corner-stitched
+      database representation.
+
+      The demo option produces arrows at the stitch corners
+      illustrating which tiles are directly referenced by pointers
+      in the database tile structure.
+
+      The types option shows the name of the tile type for
+      each tile, instead of the default display, which is the memory
+      address (in hexidecimal) of the tile, in large print, and the
+      memory address of the four stitched tiles, in small print.
+
+      *watch without arguments clears the display of annotations
+      and returns to the normal layout view.  Note that *watch
+      only allows one plane at a time to be annotated.  Also note that
+      some commands such as edit will cause the annotation not
+      to be synchronized with the current display or current edit cell,
+      and may require the *watch to be executed again to display
+      the correct tiles.
+
+Implementation Notes:
+
+      *watch is implemented as a built-in "wizard" command in magic.
+
+     Return to command index
+
+Last updated: October, 2004

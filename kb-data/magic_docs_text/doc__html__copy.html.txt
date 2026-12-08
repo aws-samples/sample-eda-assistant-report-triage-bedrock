@@ -1,0 +1,61 @@
+Source: https://github.com/RTimothyEdwards/magic/blob/master/doc/html/copy.html
+Tool: Magic VLSI Layout Tool (BSD-style license, (c) Regents of the University of California)
+
+Magic-8.3 Command Reference
+
+copy
+
+Make a copy of the selection.
+
+Shortcuts:
+
+      Key macro c implements the command copy.
+
+Usage:
+
+      copy [option]
+
+         where option is one of the following:
+
+ direction
+		[distance]
+
+ Copy the selection relative to the original
+		 in the direction direction by an
+		 amount distance.
+
+ to x y
+
+ Copy the selection to the coordinate location
+		 specified by the coordinate pair x y.
+
+Summary:
+
+      The copy command creates a copy of the current selection.
+      Without arguments, the lower-left hand corner of the copied
+      selection is placed at the current cursor position (the X11
+      cursor, not the magic "cursor box").  With arguments
+      direction and distance, the new copy is placed
+      relative to the original in the indicated direction by the
+      indicated amount.  The default distance is 1 unit (usually
+      lambda; see distance for
+      further explication).
+
+      Note that usage copy center is useful to make a copy
+      in the current edit cell of a selection of paint and/or
+      subcells in a non-edit cell.  With this use, the copy will
+      be generated directly on top of the original.
+
+Implementation Notes:
+
+      copy is implemented as a built-in magic command.
+
+See Also:
+
+      direction
+
+      distance
+
+     Return to command index
+
+Last updated: March 7, 2020 at 1:06pm

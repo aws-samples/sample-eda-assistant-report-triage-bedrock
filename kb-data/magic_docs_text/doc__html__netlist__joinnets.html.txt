@@ -1,0 +1,39 @@
+Source: https://github.com/RTimothyEdwards/magic/blob/master/doc/html/netlist/joinnets.html
+Tool: Magic VLSI Layout Tool (BSD-style license, (c) Regents of the University of California)
+
+Magic-8.3 Command Reference
+
+joinnets
+
+Join the nets containing the two indicated terminals.
+
+Usage:
+
+      joinnets term1 term2
+
+         where term1 and term2 are names of netlist
+	 terminals.
+
+Summary:
+
+      The joinnets command joins two networks together into a single
+      network.  The two networks are specified by naming a terminal on
+      each network.  If either terminal is not connected to a network,
+      no action is taken (use the add command to add an
+      unconnected terminal to a network).
+
+Implementation Notes:
+
+      joinnets is implemented as a built-in netlist
+	window command in magic.  It can only be invoked from
+	a window created with the specialopen netlist command.
+	This command was previously called join, and may be
+	used as that abbreviation in the non-Tcl version of magic.
+	However, the command name join conflicts with the Tcl
+	command of the same name, and its syntax is not distinct.
+	Therefore, in Tcl-based magic, the command name join
+	is interpreted as the Tcl command.
+
+     Return to command index
+
+Last updated: October, 2004

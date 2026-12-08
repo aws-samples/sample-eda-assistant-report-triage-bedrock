@@ -1,0 +1,8 @@
+Source: https://github.com/KLayout/klayout/blob/master/src/doc/doc/manual/undo_redo.xml
+Tool: KLayout (license: GPL-3.0)
+
+Undo And Redo
+
+  Most operations such as changing of layer colors can be undone using the "Undo"
+  function from the "Edit" menu. Analogous, the operations can be redone again using
+  the "Redo" function from the "Edit" menu.

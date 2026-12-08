@@ -1,0 +1,49 @@
+Source: https://github.com/RTimothyEdwards/magic/blob/master/doc/html/closewindow.html
+Tool: Magic VLSI Layout Tool (BSD-style license, (c) Regents of the University of California)
+
+Magic-8.3 Command Reference
+
+closewindow
+
+Close a (non-GUI) window
+
+Shortcuts:
+
+      Key macro O implements the command closewindow.  This
+      macro is disabled when using the GUI wrapper.
+
+Usage:
+
+      closewindow [name]
+
+         where name is the name of a window.
+
+Summary:
+
+      The closewindow command closes a window.  Without
+      arguments, if only one window is present, that window will
+      be closed.  Otherwise, if multiple windows are present, the
+      window to be closed must be specified by name.
+
+      closewindow closes both layout windows created with
+      the openwindow command or windows created with the
+      specialopen command.
+
+Implementation Notes:
+
+      closewindow is implemented as a built-in magic
+      window command.  It should not be used with the GUI wrapper
+      (invoked with magic -w); instead, the closewrapper
+      function should be used.
+
+See Also:
+
+      openwindow
+
+      specialopen
+
+      closewrapper
+
+     Return to command index
+
+Last updated: March 7, 2020 at 1:06pm

@@ -1,0 +1,39 @@
+Source: https://github.com/RTimothyEdwards/magic/blob/master/doc/html/channels.html
+Tool: Magic VLSI Layout Tool (BSD-style license, (c) Regents of the University of California)
+
+Magic-8.3 Command Reference
+
+channels
+
+See channels (as feedback) without doing routing.
+
+Usage:
+
+      channels [netlist_file]
+
+         where netlist_file is the name of a .net
+	 file containing a routing netlist.
+
+Summary:
+
+      The channels command is part of the routing module in
+      magic.  It shows available routing channels in the
+      current layout using the feedback layer mechanism.
+
+Implementation Notes:
+
+      channesl is implemented as a built-in command in magic
+      when the router modules are compiled in (which currently they are,
+      in the default compilation configuration).
+
+See Also:
+
+      route
+
+      iroute
+
+      garoute
+
+     Return to command index
+
+Last updated: March 7, 2020 at 1:06pm

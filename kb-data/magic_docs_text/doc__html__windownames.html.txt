@@ -1,0 +1,46 @@
+Source: https://github.com/RTimothyEdwards/magic/blob/master/doc/html/windownames.html
+Tool: Magic VLSI Layout Tool (BSD-style license, (c) Regents of the University of California)
+
+Magic-8.3 Command Reference
+
+windownames
+
+Get name of current or all windows
+
+Usage:
+
+      windownames [all|type]
+
+         where type is one of the window types known
+	 to the specialopen command, which are:
+	 layout, wind3d, color, and netlist.
+
+Summary:
+
+      The windownames command returns a list of magic
+      windows as specified by the command options.  No options is
+      equivalent to option all, and prints the names of all
+      existing windows.  Otherwise, windows can be listed by type,
+      where type is the type of window as understood by the
+      specialopen command.
+
+      The Tcl/Tk version of magic returns the full Tk path name of each
+      window, including any parent frames.  The non-Tcl/Tk version of
+      magic returns window IDs (the ID is an integer number used by the
+      setpoint command.
+
+See Also:
+
+         setpoint
+
+         tk_path_name
+
+Implementation Notes:
+
+      windownames is implemented as a built-in command in magic.
+      The Tcl version returns a Tcl list of Tk path names for each window.
+      The non-Tcl version of magic writes the window list to standard output.
+
+     Return to command index
+
+Last updated: March 7, 2020 at 1:06pm

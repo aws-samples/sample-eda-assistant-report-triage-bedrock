@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "violation_type": "setup",
+    "severity": "critical",
+    "root_cause": "Deep combinational path (24 levels) through the MAC multiplier/accumulator exceeds the 1.5ns clock period budget.",
+    "fix_strategies": [
+      "Pipeline the multiply-accumulate path to reduce logic depth per stage",
+      "Upsize cells on the critical path to reduce cell and net delays",
+      "Swap high-Vt cells to low-Vt on the worst-slack stages"
+    ],
+    "confidence": 0.92,
+    "needs_review": true,
+    "batch_latency_s": 6.82,
+    "source": "s3://amzn-s3-demo-bucket/timing-reports/sta_sample.txt"
+  },
+  {
+    "id": 2,
+    "violation_type": "hold",
+    "severity": "critical",
+    "root_cause": "Clock-domain crossing path (clk to clk_b) with insufficient data path delay relative to capture clock arrival, creating a hold violation on a CDC synchroniser.",
+    "fix_strategies": [
+      "Insert hold/delay buffers on the data path between src_reg and sync0_reg",
+      "Apply useful skew to delay the capture clock edge at sync0_reg",
+      "Verify CDC synchronisation methodology and constrain path correctly before applying fixes to avoid masking functional issues"
+    ],
+    "confidence": 0.88,
+    "needs_review": true,
+    "batch_latency_s": 6.82,
+    "source": "s3://amzn-s3-demo-bucket/timing-reports/sta_sample.txt"
+  },
+  {
+    "id": 3,
+    "violation_type": "max_transition",
+    "severity": "major",
+    "root_cause": "High fanout (48) on sel_bus driven by a weak driver U77 causes slow transition time nearly 2x the required limit.",
+    "fix_strategies": [
+      "Insert a balanced buffer tree to split the fanout and reduce transition time",
+      "Upsize the driver U77 to increase drive strength"
+    ],
+    "confidence": 0.9,
+    "needs_review": false,
+    "batch_latency_s": 6.82,
+    "source": "s3://amzn-s3-demo-bucket/timing-reports/sta_sample.txt"
+  },
+  {
+    "id": 4,
+    "violation_type": "max_capacitance",
+    "severity": "minor",
+    "root_cause": "Driver U9 on tx_out is marginally overloaded (~4% above limit), likely due to pad routing parasitics.",
+    "fix_strategies": [
+      "Upsize U9 to a higher drive-strength cell",
+      "Re-route or shorten tx_out net to reduce parasitic capacitance"
+    ],
+    "confidence": 0.87,
+    "needs_review": false,
+    "batch_latency_s": 6.82,
+    "source": "s3://amzn-s3-demo-bucket/timing-reports/sta_sample.txt"
+  },
+  {
+    "id": 5,
+    "violation_type": "setup",
+    "severity": "minor",
+    "root_cause": "Shallow logic path (9 levels) in the control FSM with slack only 8ps from closure, likely due to marginal cell delays or minor routing congestion.",
+    "fix_strategies": [
+      "Upsize one or two cells on the critical path to recover the remaining slack",
+      "Allow ECO-level re-routing to reduce net delays on the worst net"
+    ],
+    "confidence": 0.85,
+    "needs_review": false,
+    "batch_latency_s": 6.82,
+    "source": "s3://amzn-s3-demo-bucket/timing-reports/sta_sample.txt"
+  }
+]

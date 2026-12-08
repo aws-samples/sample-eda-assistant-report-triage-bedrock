@@ -1,0 +1,78 @@
+# OpenROAD-flow-scripts sample run: aes on SKY130 HD (tested 2026-12-02)
+# Tools: ORFS 8ae3ae362 (2024-12-13), OpenROAD v2.0-17598-ga008522d8, Yosys 0.48, KLayout 0.29.12
+# Command: make DESIGN_CONFIG=./designs/sky130hd/aes/config.mk EQUIVALENCE_CHECK=0
+# Full flow run time: 30 min (1,813 s) on a 12-core Windows laptop under WSL2 (one design at a time).
+# Clock period 4.5 ns. Final setup WS -0.20 ns, TNS -0.90 ns, area 118,057 um^2, 18,080 cells, power 391 mW, route DRC 0.
+# Passes ORFS rules-base.json for this design (setup WS >= -0.31 ns, area <= 135,766 um^2, 0 route DRC errors).
+# Source file: flow/designs/sky130hd/aes/rules-base.json
+
+{
+    "synth__design__instance__area__stdcell": {
+        "value": 99830.94,
+        "compare": "<="
+    },
+    "constraints__clocks__count": {
+        "value": 1,
+        "compare": "=="
+    },
+    "placeopt__design__instance__area": {
+        "value": 129776,
+        "compare": "<="
+    },
+    "placeopt__design__instance__count__stdcell": {
+        "value": 20216,
+        "compare": "<="
+    },
+    "detailedplace__design__violations": {
+        "value": 0,
+        "compare": "=="
+    },
+    "cts__design__instance__count__setup_buffer": {
+        "value": 1758,
+        "compare": "<="
+    },
+    "cts__design__instance__count__hold_buffer": {
+        "value": 1758,
+        "compare": "<="
+    },
+    "globalroute__antenna_diodes_count": {
+        "value": 200,
+        "compare": "<="
+    },
+    "detailedroute__route__wirelength": {
+        "value": 677310,
+        "compare": "<="
+    },
+    "detailedroute__route__drc_errors": {
+        "value": 0,
+        "compare": "<="
+    },
+    "detailedroute__antenna__violating__nets": {
+        "value": 0,
+        "compare": "<="
+    },
+    "detailedroute__antenna_diodes_count": {
+        "value": 26,
+        "compare": "<="
+    },
+    "finish__timing__setup__ws": {
+        "value": -0.31,
+        "compare": ">="
+    },
+    "finish__design__instance__area": {
+        "value": 135766,
+        "compare": "<="
+    },
+    "finish__timing__drv__setup_violation_count": {
+        "value": 879,
+        "compare": "<="
+    },
+    "finish__timing__drv__hold_violation_count": {
+        "value": 100,
+        "compare": "<="
+    },
+    "finish__timing__wns_percent_delay": {
+        "value": -12.11,
+        "compare": ">="
+    }
+}

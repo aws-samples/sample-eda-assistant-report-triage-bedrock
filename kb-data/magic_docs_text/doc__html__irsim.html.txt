@@ -1,0 +1,51 @@
+Source: https://github.com/RTimothyEdwards/magic/blob/master/doc/html/irsim.html
+Tool: Magic VLSI Layout Tool (BSD-style license, (c) Regents of the University of California)
+
+Magic-8.3 Command Reference
+
+irsim
+
+Invoke the irsim switch-level digital simulator.
+
+Usage:
+
+      irsim [args]
+
+         where args are any arguments to be passed to the irsim
+	 program as they would from the command line.  See the irsim
+	 documentation for an explanation of its valid command-line
+	 arguments.
+
+Summary:
+
+      The irsim command starts the irsim simulator.  While
+      previous versions of magic did this by forking the irsim
+      process, Tcl-based magic can load the Tcl-based irsim
+      as a package directly into the interpreter.  Commands for irsim
+      are added to the Tcl namespace and are available directly from the the
+      magic command line.
+
+      As a Tcl script, the irsim command attempts to set up the
+      simulation arguments to ensure proper startup.  It also checks for
+      a valid .sim file matching the layout, and generates one
+      if it does not already exist.
+
+      A number of commands are available for viewing signal values directly
+      on the layout.  For a complete description of these commands and
+      the Tcl-based irsim simulation environment, see the documentation
+      on irsim.
+
+Implementation Notes:
+
+      irsim is implemented as a Tcl procedure that loads the Tcl-package
+      based version of irsim, then executes its startup procedure.  The
+      irsim Tcl package itself is compiled and installed separately
+      from magic.
+
+See Also:
+
+      ext2sim
+
+     Return to command index
+
+Last updated: March 7, 2020 at 1:06pm
