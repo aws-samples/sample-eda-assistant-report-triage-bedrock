@@ -6,7 +6,7 @@ boto3==1.44.18      # 1.35.x lacks Converse prompt caching (cachePoint)
 botocore==1.44.18
 
 # --- UI ---
-streamlit==1.40.2
+streamlit==1.54.0
 
 # --- RAG orchestration ---
 langchain==0.3.14
