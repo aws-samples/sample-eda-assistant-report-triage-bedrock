@@ -10,8 +10,11 @@
 # OpenLava came from an early open-sourced LSF, so its commands and file formats
 # match most of LSF. Newer IBM Spectrum LSF features are NOT covered.
 #
+# This script does not download anything. Fetch the volclava source yourself
+# and point REPO at it (default: $ROOT/volclava).
+#
 # Usage (Git Bash or Linux):
-#   ./ingest_openlava_docs.sh            # clone + stage + dry run
+#   ./ingest_openlava_docs.sh            # stage + dry run
 #   ./ingest_openlava_docs.sh --apply    # upload to S3
 #
 set -euo pipefail
@@ -21,17 +24,17 @@ APPLY=false; [ "${1:-}" = "--apply" ] && APPLY=true
 BUCKET="${CHIPASSIST_BUCKET:?set CHIPASSIST_BUCKET to your knowledge-lake bucket name}"
 REGION=${AWS_REGION:-us-west-2}
 ROOT=${ROOT:-$HOME/chipassist-opensrc}
-REPO=$ROOT/volclava
+REPO=${REPO:-$ROOT/volclava}
 STAGE=$ROOT/stage-openlava
 PREFIX=lsf-docs/openlava
 
-#mkdir -p "$ROOT"
-#if [ -d "$REPO/.git" ]; then
-#  echo "==> Using existing clone $REPO"
-#else
-#  echo "==> Cloning volclava"
-#  git clone --depth 1 --quiet https://github.com/bytedance/volclava.git "$REPO"
-#fi
+if [ ! -d "$REPO/docs" ]; then
+  echo "ERROR: no volclava source at $REPO"
+  echo "Get a copy of the volclava source yourself (review its GPL-2.0 license first),"
+  echo "then put it at $REPO or set REPO=/path/to/volclava."
+  exit 1
+fi
+echo "==> Using volclava source at $REPO"
 
 rm -rf "$STAGE"; mkdir -p "$STAGE/docs" "$STAGE/man" "$STAGE/about"
 

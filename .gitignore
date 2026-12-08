@@ -8,7 +8,6 @@ node_modules/
 cdk.out/
 *.log
 app/.demo_cache/
-# Build files written by scripts/deploy_pipeline.sh
 app/pipeline.zip
 app/*-policy.json
 app/batch-trust.json

@@ -151,8 +151,8 @@ def get_store():
 # Demo cache (replay safety net)
 # ---------------------------------------------------------------------------
 def _ckey(*parts: str) -> str:
-    # Cache-file key only, not a security use (keeps existing .demo_cache names valid).
-    return hashlib.sha1("|".join(parts).encode("utf-8"), usedforsecurity=False).hexdigest()[:16]
+    # Cache-file name only, not a security use.
+    return hashlib.sha256("|".join(parts).encode("utf-8")).hexdigest()[:16]
 
 
 def cache_put(kind: str, key: str, data: dict) -> None:
