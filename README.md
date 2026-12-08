@@ -15,7 +15,7 @@ See [BLOG-public.md](BLOG-public.md) for a walkthrough of the design and results
 | `infra/` | IAM trust and pipeline policies, app policy, S3 policy, S3 notification config |
 | `samples/` | Sample DRC/STA reports and demo JSON |
 | `tests/` | Offline tests (no AWS calls) for streaming, caching, routing and batch triage |
-| `kb-data/` | Knowledge-base text (Magic, KLayout, OpenROAD, Netgen) + `archives/` doc zips (Yosys, SKY130, iverilog, ngspice, OpenSTA, Verilator, ...) + `sky130_rules/` SKY130 rule sources (skywater-pdk rules, open_pdks Magic tech and KLayout DRC deck; see `SOURCES.json`) |
+| `kb-data/` | Knowledge-base text (Magic, KLayout, OpenROAD, Netgen), OpenROAD-flow-scripts example reports and `sky130_rules/` SKY130 rule sources (skywater-pdk rules, open_pdks Magic tech and KLayout DRC deck; see `SOURCES.json`). `scripts/ingest_opensource_docs.sh` downloads more open-source docs (OpenROAD, OpenROAD-flow-scripts, Yosys, SkyWater SKY130 PDK) into your own bucket. |
 | `docs/` | Architecture diagram |
 
 ## Setup
