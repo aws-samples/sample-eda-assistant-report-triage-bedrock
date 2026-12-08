@@ -69,7 +69,7 @@ SQLAlchemy==2.1.6
 streamlit==1.40.2
 tenacity==9.2.1
 toml==0.10.2
-tornado==6.6
+tornado==6.6.1
 typing-inspect==0.9.0
 typing-inspection==0.4.4
 typing_extensions==4.16.0
