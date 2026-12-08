@@ -44,7 +44,7 @@ numpy==2.5.4
 orjson==3.13.0
 packaging==24.2
 pandas==2.2.3
-pillow==11.3.0
+pillow==13.0.0
 propcache==0.5.4
 protobuf==5.29.6
 pyarrow==26.0.0
