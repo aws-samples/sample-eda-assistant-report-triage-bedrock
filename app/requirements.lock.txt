@@ -32,7 +32,7 @@ langchain-aws==0.2.10
 langchain-community==0.3.14
 langchain-core==0.3.63
 langchain-text-splitters==0.3.8
-langsmith==0.2.11
+langsmith==0.8.18
 markdown-it-py==4.2.0
 MarkupSafe==3.0.4
 marshmallow==3.26.2
