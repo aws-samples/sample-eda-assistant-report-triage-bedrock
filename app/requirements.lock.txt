@@ -31,7 +31,7 @@ langchain==0.3.14
 langchain-aws==0.2.10
 langchain-community==0.3.14
 langchain-core==0.3.63
-langchain-text-splitters==0.3.8
+langchain-text-splitters==1.1.2
 langsmith==0.2.11
 markdown-it-py==4.2.0
 MarkupSafe==3.0.4
